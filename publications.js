@@ -1,16 +1,33 @@
 
 // The homepage groups papers by topic, in this order.
 const publicationTopics = [
-  { id: "memory", title: "Random walks with memory" },
-  { id: "sandpile", title: "Abelian sandpile" },
   { id: "homogenization", title: "Quantitative homogenization" },
-  { id: "idla", title: "Internal DLA and divisible sandpile" },
   { id: "unique-continuation", title: "Discrete unique continuation" },
-  { id: "pareto", title: "Pareto peeling" },
-  { id: "fpp", title: "First-passage percolation" }
+  { id: "sandpile", title: "Abelian sandpile" },
+  { id: "memory", title: "Random walks with memory" },
+  { id: "idla", title: "Internal DLA and divisible sandpile" },
+  { id: "fpp", title: "First-passage percolation" },
+  { id: "pareto", title: "Pareto peeling" }
 ];
 
 const publications = [
+  {
+    id: "stationary-harmonic-functions-constant",
+    topic: "unique-continuation",
+    posted: "2026-11-29",
+    thumbnail: "images/stationary_harmonic.png",
+    altText: "The regions where the harmonic function sin x sinh y is above t (orange) and below -t (purple), meeting at two saddle points.",
+    title: "Stationary harmonic functions on lattices are constant",
+    authors: [
+      { name: "Ahmed Bou-Rabee" }
+    ],
+    links: [
+      { type: "PDF", url: "manuscripts/stationary-harmonic-functions-on-lattices-are-constant.pdf" },
+      { type: "Lean", url: "https://github.com/nitromannitol/stationary-harmonic-lean" }
+    ],
+    abstract: 'A random harmonic function on Z<sup>d</sup> whose law is invariant under translations is constant if it has a finite mean, by an exercise on conditional expectations. In their work on the divisible sandpile, <a href="https://doi.org/10.1007/s00023-015-0433-x">Lionel Levine, Mathav Murugan, Yuval Peres, and Baris Evren Ugurcan</a> asked whether this holds in general. On Z<sup>2</sup> it does, by the theorems of <a href="https://doi.org/10.1215/00127094-2021-0037">Lev Buhovsky, Alexander Logunov, Eugenia Malinnikova, and Mikhail Sodin</a> and of <a href="https://arxiv.org/abs/2309.13728">William Cooperman, Shirshendu Ganguly, and myself</a>, but the question was open in higher dimensions. I prove that the answer is yes in every dimension, with no moment assumption. The proof reduces the problem to a deterministic estimate: a harmonic function that crosses the interval (&minus;1, 1) along a positive fraction of the edges of a box is exponentially large on a positive fraction of a larger box. It combines the large-scale analyticity of <a href="https://doi.org/10.1002/cpa.21958">Scott Armstrong, Tuomo Kuusi, and Charles Smart</a> with a discrete Remez inequality, and it extends to periodic networks. For uniformly elliptic conductances the answer depends on the dimension: stationary harmonic functions are constant on Z<sup>2</sup>, but not in dimensions three and higher, even when the conductances and the function are jointly stationary.',
+    year: 2026
+  },
   {
     id: "fpp-rotationally-invariant-variance",
     topic: "fpp",
