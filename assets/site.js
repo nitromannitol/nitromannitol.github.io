@@ -66,25 +66,27 @@
   }
   function citation(p, key) {
     const arxiv = linkOf(p, "arXiv");
+    const main = arxiv || (p.links[0] || {}).url;
     const others = p.authors.filter(au => au.name !== SELF);
-    let s = a(arxiv, p.title, "t");
+    let s = a(main, p.title, "t");
     if (others.length) s += ` (with ${names(others)})`;
     s += ".";
     const j = journalText(p);
     if (j) s += ` <span class="journal">${j}</span>.`;
-    if (p.posted) s += ` ${a(arxiv, `arXiv, ${fullDate(p.posted)}`, "posted")}.`;
+    if (p.posted && arxiv) s += ` ${a(arxiv, `arXiv, ${fullDate(p.posted)}`, "posted")}.`;
     s += linkRow(p, key) + summaryBox(p, key);
     return `<li${key === "list" ? ` id="pub-${p.id}"` : ""}>${s}</li>`;
   }
   function card(p) {
     const arxiv = linkOf(p, "arXiv");
+    const main = arxiv || (p.links[0] || {}).url;
     const others = p.authors.filter(au => au.name !== SELF);
-    const meta = [others.length ? `with ${names(others)}` : "", journalText(p), p.posted ? a(arxiv, `arXiv, ${fullDate(p.posted)}`, "posted") : ""].filter(Boolean).join(" · ");
+    const meta = [others.length ? `with ${names(others)}` : "", journalText(p), p.posted && arxiv ? a(arxiv, `arXiv, ${fullDate(p.posted)}`, "posted") : ""].filter(Boolean).join(" · ");
     const src = thumbSrc(p);
     const thumb = src
-      ? `<a class="thumb" href="${arxiv}" tabindex="-1" aria-hidden="true"${attrs(arxiv)}><img src="${src}" alt="" loading="lazy" decoding="async" width="124" height="124">${p.thumbnailAnimation ? `<canvas data-kind="${p.thumbnailAnimation}" aria-hidden="true" hidden></canvas>` : ""}</a>`
+      ? `<a class="thumb" href="${main}" tabindex="-1" aria-hidden="true"${attrs(main)}><img src="${src}" alt="" loading="lazy" decoding="async" width="124" height="124">${p.thumbnailAnimation ? `<canvas data-kind="${p.thumbnailAnimation}" aria-hidden="true" hidden></canvas>` : ""}</a>`
       : `<span class="thumb" aria-hidden="true"></span>`;
-    return `<li class="card" id="card-${p.id}">${thumb}<div class="card-body">${a(arxiv, p.title, "t")}<span class="meta">${meta}</span>${linkRow(p, "card")}${summaryBox(p, "card")}</div></li>`;
+    return `<li class="card" id="card-${p.id}">${thumb}<div class="card-body">${a(main, p.title, "t")}<span class="meta">${meta}</span>${linkRow(p, "card")}${summaryBox(p, "card")}</div></li>`;
   }
 
   // ---------- BibTeX (as on the earlier homepage) ----------
