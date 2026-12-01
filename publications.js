@@ -445,7 +445,8 @@ abstract: 'A Brownian particle advected by an incompressible vector field underg
       year: 2025,
     links: [
       { type: "Journal", url: "https://doi.org/10.1112/plms.70018" },
-      { type: "arXiv", url: "https://arxiv.org/abs/2208.11795" }
+      { type: "arXiv", url: "https://arxiv.org/abs/2208.11795" },
+      { type: "Lean", url: "https://github.com/nitromannitol/Harmonic-Balls-LQG" }
     ],
     abstract: 'We prove the well-posedness of Hele-Shaw flow on Liouville Quantum Gravity (LQG) surfaces and then use this to construct LQG harmonic balls, domains that satisfy the mean value property on LQG surfaces. LQG harmonic balls are the conjectured scaling limit of internal diffusion-limited aggregation on random planar maps. Almost surely, for Lebesgue-almost every mass, they are neither <a href = "https://arxiv.org/abs/2109.01252">LQG metric balls</a> nor Lipschitz domains; for every mass, the boundaries of their complementary components are Jordan curves. There are many interesting properties of LQG harmonic balls to explore, such as their Hausdorff dimension and the structure of their induced geodesics.',
     thumbnail: "images/harmonic_ball.png",
