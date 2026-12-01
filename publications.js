@@ -22,6 +22,7 @@ const publications = [
       { name: "Ahmed Bou-Rabee" }
     ],
     links: [
+      { type: "arXiv", url: "https://arxiv.org/abs/2611.39828" },
       { type: "PDF", url: "manuscripts/stationary-harmonic-functions-on-lattices-are-constant.pdf" },
       { type: "Lean", url: "https://github.com/nitromannitol/stationary-harmonic-lean" }
     ],
