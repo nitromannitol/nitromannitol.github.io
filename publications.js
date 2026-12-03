@@ -7,10 +7,29 @@ const publicationTopics = [
   { id: "memory", title: "Random walks with memory" },
   { id: "idla", title: "Internal DLA and divisible sandpile" },
   { id: "fpp", title: "First-passage percolation" },
-  { id: "pareto", title: "Pareto peeling" }
+  { id: "pareto", title: "Pareto peeling" },
+  { id: "mixing", title: "Mixing by incompressible flows" }
 ];
 
 const publications = [
+  {
+    id: "superexponential-mixing-shears-rotations",
+    topic: "mixing",
+    posted: "2026-12-02",
+    thumbnail: "images/superexponential_mixing.png",
+    altText: "A shift of the right half of a column down by half a period, followed by quarter turns of its squares, which halves the period of the stripes.",
+    title: "Superexponential mixing with shears and rotations",
+    authors: [
+      { name: "Ahmed Bou-Rabee" },
+      { name: "William Cooperman", url: "https://cprmn.org/" }
+    ],
+    links: [
+      { type: "arXiv", url: "https://arxiv.org/abs/2612.03858" },
+      { type: "Lean", url: "https://github.com/nitromannitol/Bressan-Mixing" }
+    ],
+    abstract: 'We construct an incompressible flow on the torus that mixes superexponentially fast in the L<sup>1</sup> norm of the velocity gradient. This answers a question of <a href="https://bpb-us-e1.wpmucdn.com/sites.psu.edu/dist/c/168431/files/2023/07/prize1.pdf">Alberto Bressan</a>, who conjectured an exponential bound.',
+    year: 2026
+  },
   {
     id: "stationary-harmonic-functions-constant",
     topic: "unique-continuation",
