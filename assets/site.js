@@ -5,7 +5,7 @@
   const SELF = "Ahmed Bou-Rabee";
   // Selected work on the homepage, chosen by the author; shown newest first.
   const SELECTED = ["sandpile-avalanches-finite", "eulerian-walkers", "algebraic-sd", "superdiffusive-clt-brownian-particle", "integer-superharmonic-matrices", "dynamic-dimensional-reduction"];
-  // Palomar registry entries, from data.palomar-registry.org/repositories/{owner}/{repo}.json (checked 2026-11-26).
+  // Palomar registry entries, from data.palomar-registry.org/repositories/{owner}/{repo}.json (checked 2026-12-07).
   const PALOMAR = {
     "nitromannitol/dynamic-dimensional-reduction": "PALOMAR-2026-10-27-000012",
     "nitromannitol/fpp-variance": "PALOMAR-2026-11-01-000017",
