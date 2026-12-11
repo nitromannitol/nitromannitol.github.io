@@ -233,7 +233,7 @@
                 toggle.textContent = paused ? 'Play' : 'Pause';
                 toggle.classList.toggle('is-on', !paused); toggle.setAttribute('aria-pressed', String(!paused));
             }
-            if (note) note.textContent = (paused ? 'Paused' : 'One Euler–Maruyama path') + ' · ' + (view === 'follow' ? 'fixed scale' : 'whole path');
+            if (note) note.textContent = (paused ? 'Paused' : 'One Euler–Maruyama path') + ' · ' + (view === 'follow' ? 'fixed spatial scale' : 'whole path');
         }
         function reset() {
             run = create({ seed, fieldSeed, gamma }); paintRun = createPainter(run);

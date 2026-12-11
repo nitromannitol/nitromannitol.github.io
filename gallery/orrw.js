@@ -217,7 +217,7 @@
             progress = Math.min(run.steps, progress + dt * rate / 1000);
             draw(false, dt);
             if (progress >= run.steps) {
-                userPaused = true; setStatus('24,000 steps complete. Scrub the walk or replay it.'); report();
+                userPaused = true; setStatus('24,000 steps complete. Use the slider or Replay.'); report();
             } else raf = requestAnimationFrame(frame);
         }
         function start() { if (!raf && canRun()) { last = 0; raf = requestAnimationFrame(frame); } }
@@ -248,7 +248,7 @@
                 if (progress >= run.steps) progress = 0;
                 userPaused = !userPaused;
                 if (userPaused) { progress = Math.floor(progress); stop(); draw(true); }
-                else { setStatus('Showing every step, including steps across previously crossed edges.'); start(); report(); }
+                else { setStatus('Running. Each step crosses an incident edge with probability proportional to its weight.'); start(); report(); }
             } else if (action === 'step') {
                 userPaused = true; stop(); progress = Math.min(run.steps, Math.floor(progress) + 1);
                 setStatus('Paused. The next step crosses each incident edge with probability proportional to its weight.'); draw(true);
