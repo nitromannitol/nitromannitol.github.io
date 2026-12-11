@@ -130,7 +130,7 @@
             if (out.note) {
                 out.note.textContent = stopped ? run.n.toLocaleString() + ' steps · replay or sample another walk'
                     : view === 'local' ? 'Local time divided by 4κrₙ, which approximates the cone (1 − ‖x‖/rₙ)₊'
-                    : run.n < 400 ? 'Arrows: mean of the first step from each site x ≠ 0 not in Aₙ · every other step is a step of simple random walk'
+                    : run.n < 400 ? 'Arrows: mean of the first step from each site x ≠ 0 not in Aₙ · all other steps are steps of simple random walk'
                     : 'Colour: first-departure time, blue (early) to rose (recent)';
             }
         }

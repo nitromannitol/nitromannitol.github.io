@@ -121,13 +121,13 @@ const TITLES = {
     'ust': 'Uniform spanning tree',
     'rotor-walk': 'Eulerian walkers on Z²',
     'superdiffusion': 'Brownian motion in an incompressible random drift',
-    'long-range-walk': 'Critical long-range random conductance walk',
+    'long-range-walk': 'Critical long-range random conductance model',
     'sphere-packing': 'Random walk on orthogonal tilings',
     'pareto-peeling': 'Pareto peeling',
     'first-passage': 'Rotationally invariant first-passage percolation',
-    'percolation': 'Supercritical percolation cluster',
+    'percolation': 'Rigidity of harmonic functions on the supercritical percolation cluster',
     'einstein-relation': 'Quantitative Einstein relation',
-    'sandpile-rwrs': 'Sandpiles and random walk in random scenery',
+    'sandpile-rwrs': 'Divisible sandpiles via random walks in random scenery',
     'parking': 'Sharpness and critical scaling of parking',
     'divisible-percolation': 'Quantitative explosion and percolation of the divisible sandpile',
     'unique-continuation': 'Unique continuation on planar graphs'
@@ -2380,7 +2380,10 @@ const Instruments = (function () {
     makers.randombg = function () {
         const canvas = $('#p6-canvas');
         if (!canvas) return null;
-        const ctx = canvas.getContext('2d'), W = canvas.width, H = canvas.height;
+        /* drawn on a 1440 x 1160 logical stage, scaled to the backing store
+           (1800 x 1450, twice the 900-px maximum display width) */
+        const ctx = canvas.getContext('2d'), W = 1440, H = 1160;
+        ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
         const note = $('#p6-note'), range = $('#p6-time'), key = $('.convergence-key');
         const grainKey = key ? key.innerHTML : '';
         let keyView = 'heights';
@@ -2796,8 +2799,9 @@ const Instruments = (function () {
     };
 
     makers.longrangeintro = function () {
-        const pts = [[126,472],[164,444],[204,464],[244,424],[280,449],
-                     [322,410],[360,432],[548,212],[584,246],[616,220]];
+        /* lattice sites (92 + 34i, 96 + 34j): short jumps, one long jump */
+        const pts = [[126,470],[160,436],[194,470],[228,436],[296,436],
+                     [330,402],[364,436],[534,198],[568,232],[602,232]];
         return loopingRule('long-range-walk', 5400, function (ctx, W, p) {
             /* the lattice the jumps are between, visible */
             ctx.fillStyle = '#B9B3A4';
@@ -3634,9 +3638,38 @@ const Instruments = (function () {
         const nodes = [[.18,.25,.11],[.36,.18,.07],[.58,.22,.13],[.76,.34,.08],
                        [.26,.48,.14],[.49,.44,.09],[.68,.54,.12],[.20,.72,.08],
                        [.43,.70,.15],[.72,.76,.07]];
-        const edges = [[0,1,2],[1,2,4],[0,4,1],[1,4,3],[1,5,5],[2,3,2],
-                       [2,5,4],[2,6,1],[3,6,3],[4,5,4],[4,7,2],[4,8,1],
-                       [5,6,5],[5,8,3],[6,8,2],[6,9,4],[7,8,2],[8,9,5]];
+        /* the Voronoi tessellation of the points in the unit square; edges join
+           cells sharing a facet, with conductance (facet length)/(distance) */
+        function clip(poly, a, b) {
+            const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, nx = b[0] - a[0], ny = b[1] - a[1];
+            const side = function (q) { return (q[0] - mx) * nx + (q[1] - my) * ny; };
+            const out = [];
+            for (let k = 0; k < poly.length; k++) {
+                const P = poly[k], Q = poly[(k + 1) % poly.length], sp = side(P), sq = side(Q);
+                if (sp <= 0) out.push(P);
+                if ((sp < 0 && sq > 0) || (sp > 0 && sq < 0)) {
+                    const t = sp / (sp - sq); out.push([P[0] + t * (Q[0] - P[0]), P[1] + t * (Q[1] - P[1])]);
+                }
+            }
+            return out;
+        }
+        const cells = nodes.map(function (a, i) {
+            let poly = [[0, 0], [1, 0], [1, 1], [0, 1]];
+            nodes.forEach(function (b, j) { if (j !== i) poly = clip(poly, a, b); });
+            return poly;
+        });
+        const edges = [];
+        for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
+            const a = nodes[i], b = nodes[j], d = Math.hypot(b[0] - a[0], b[1] - a[1]);
+            const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+            const on = cells[i].filter(function (q) {
+                return Math.abs(((q[0] - mx) * (b[0] - a[0]) + (q[1] - my) * (b[1] - a[1])) / d) < 1e-9;
+            });
+            if (on.length < 2) continue;
+            const len = Math.hypot(on[1][0] - on[0][0], on[1][1] - on[0][1]);
+            if (len > 1e-6) edges.push([i, j, len / d]);
+        }
+        const cMax = Math.max.apply(null, edges.map(function (e) { return e[2]; }));
         return loopingRule('sphere-packing', 7000, function (ctx, W, p) {
             const phase = p < .18 ? 'SAMPLE' : p < .36 ? 'CONNECT' : p < .56 ? 'WEIGH'
                         : p < .72 ? 'CHOOSE' : 'ENTER';
@@ -3645,6 +3678,14 @@ const Instruments = (function () {
             function pt(i) { return [ox + nodes[i][0] * size, oy + nodes[i][1] * size]; }
             if (p >= .18) {
                 ctx.globalAlpha = ruleEase((p - .18) / .18);
+                cells.forEach(function (poly) {
+                    ctx.beginPath();
+                    poly.forEach(function (q, k) {
+                        const x = ox + q[0] * size, y = oy + q[1] * size;
+                        if (k) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+                    });
+                    ctx.closePath(); ctx.strokeStyle = 'rgba(184,175,158,.45)'; ctx.lineWidth = 1; ctx.stroke();
+                });
                 edges.forEach(function (e) {
                     const a = pt(e[0]), b = pt(e[1]);
                     ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
@@ -3652,7 +3693,12 @@ const Instruments = (function () {
                 });
                 ctx.globalAlpha = 1;
             }
-            const current = 5, selected = 6, cp = pt(current), sp = pt(selected);
+            const current = 5, cp = pt(current);
+            let selected = -1, best = -1;
+            edges.forEach(function (e) {
+                if ((e[0] === current || e[1] === current) && e[2] > best) { best = e[2]; selected = e[0] === current ? e[1] : e[0]; }
+            });
+            const sp = pt(selected);
             if (p >= .36) {
                 edges.filter(function (e) { return e[0] === current || e[1] === current; })
                     .forEach(function (e) {
@@ -3661,7 +3707,7 @@ const Instruments = (function () {
                         /* the spoke's width is its conductance: the weighting is
                            the rule, so it must be seen */
                         ctx.strokeStyle = other === selected ? RULE_VIS.yellow : 'rgba(200,88,22,.72)';
-                        ctx.lineWidth = 1 + e[2] * .55; ctx.stroke();
+                        ctx.lineWidth = 1.2 + 3.4 * e[2] / cMax; ctx.stroke();
                     });
             }
             nodes.forEach(function (q, i) {
@@ -11028,7 +11074,7 @@ const Instruments = (function () {
             if (outToppled) outToppled.textContent = nf.format(setSize);
             if (outLargest) outLargest.textContent = nf.format(largestSize);
             if (note) note.textContent = !t ? 'Sites with initial mass above 1'
-                : rho === 1 ? 'Level set {uₜ > 0.075√t}' : 'Finite-time toppled set {uₜ > 0}';
+                : rho === 1 ? 'Level set {uₜ > 0.075√t}' : 'Sites toppled by time t: {uₜ > 0}';
         }
         function sync() {
             $$('[data-divperc-rho]').forEach(function (b) {
@@ -11252,9 +11298,9 @@ const Instruments = (function () {
             }
         }
         function phaseNote(local,n,positive){
-            if(local<.32)return'q\u2099 = g + Pw\u2099 \u00b7 n = '+n;
+            if(local<.32)return'q\u2099 = \u03b6 + Pw\u2099 \u00b7 n = '+n;
             if(local<.44)return'w\u2099\u208a\u2081 = max(q\u2099, 0) \u00b7 n = '+n;
-            if(local<.56)return'Continuation set {q\u2099 > 0} \u00b7 '+positive+' sites';
+            if(local<.56)return'The set {q\u2099 > 0} \u00b7 '+positive+' sites';
             return'Walk stops at the first k with w\u2087\u2082\u208b\u2096(X\u2096) = 0';
         }
         function paint(){
@@ -11571,8 +11617,8 @@ const Instruments = (function () {
         }
         function status(st,m){
             const k=G.modes[st.i].k,K=G.KMAX;
-            if(st.m>0)return'sign changes on S₂ₙ₊₁: '+(2*k)+' → '+(2*k+2);
-            return(2*k)+' sign changes on S₂ₙ₊₁'+(k===K?' (largest k shown)':'')+' · f changes sign across '+nf.format(m.crossed)+' edges · no incident sign change: '+(100*m.untouched/G.ballCount).toFixed(1)+' % of B₂ₙ, '+(100*m.untouchedInner/G.innerCount).toFixed(1)+' % of Bₙ';
+            if(st.m>0)return'sign changes of f around S₂ₙ₊₁: '+(2*k)+' → '+(2*k+2);
+            return(2*k)+' sign changes of f around S₂ₙ₊₁'+(k===K?' (largest k shown)':'')+' · f changes sign across '+nf.format(m.crossed)+' edges · vertices with no incident edge across which f changes sign: '+(100*m.untouched/G.ballCount).toFixed(1)+' % of B₂ₙ, '+(100*m.untouchedInner/G.innerCount).toFixed(1)+' % of Bₙ';
         }
         function paint(){
             const D=G.schedule.D,t=elapsed%D,st=frameState(t);
@@ -12637,9 +12683,9 @@ const Instruments = (function () {
             const n = state.shown;
             if (outN) outN.textContent = String(n);
             if (outR) outR.textContent = A[n + 1] + ' / ' + B[n];
-            if (outGap) outGap.textContent = A[n + 1] + '  >  3^' + (n - 1);
+            if (outGap) outGap.textContent = A[n + 1] + '  >  3' + String(n - 1).replace(/./g, function (c) { return c === '-' ? '\u207b' : '\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079'[+c]; });
             if (note) note.textContent = mode === 'integer'
-                ? 'Integer u: Aₙ₊₁ divides u(t) − u(s)'
+                ? 'Integer-valued harmonic u: Aₙ₊₁ divides u(t) − u(s)'
                 : 'Dirichlet problem: h(s)=0 and h(t)=1';
         }
         function sync() {

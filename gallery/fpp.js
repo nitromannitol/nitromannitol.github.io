@@ -304,7 +304,7 @@
                 ctx.lineTo(left + bar, bottom); ctx.lineTo(left + bar, bottom - 4 * pixel); ctx.stroke();
                 ctx.fillStyle = th.label; ctx.font = (10 * pixel) + 'px ui-monospace, monospace';
                 ctx.textAlign = 'left'; ctx.fillText(u + (u === 1 ? ' unit' : ' units'), left, bottom - 9 * pixel);
-                ctx.textAlign = 'right'; ctx.fillText(view === 'ball' ? 'BALL AND EARLIER FRONTS' : 'GEODESIC TREE', W - 24 * pixel, bottom);
+                ctx.textAlign = 'right'; ctx.fillText(view === 'ball' ? 'BALL AND ITS EARLIER BOUNDARIES' : 'GEODESIC TREE', W - 24 * pixel, bottom);
             }
             ctx.restore();
             return k;
@@ -338,7 +338,7 @@
             const toggle = $('[data-fpp-run="pause"]');
             const finished = sample && t >= sample.tMax;
             if (toggle) { toggle.textContent = paused || finished ? 'Play' : 'Pause'; toggle.classList.toggle('is-on', !paused && !finished); toggle.setAttribute('aria-pressed', String(!paused && !finished)); }
-            if (note) note.textContent = finished ? 'The ball has reached the edge of the sample · Replay or New sample'
+            if (note) note.textContent = finished ? 'The ball has reached distance 16.1 from the origin · Replay or New sample'
                 : (paused ? 'Paused' : 'Growing') + ' · μ̂ = ' + (sample ? sample.mu.toFixed(3) : '');
         }
         function reset() {

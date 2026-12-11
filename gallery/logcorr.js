@@ -256,7 +256,7 @@
             each('[data-logcorr-disorder]', b => { const on = Number(b.dataset.logcorrDisorder) === sigma; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', String(on)); });
             const toggle = $('[data-logcorr-run="pause"]');
             if (toggle) { toggle.textContent = paused ? 'Play' : 'Pause'; toggle.classList.toggle('is-on', !paused); toggle.setAttribute('aria-pressed', String(!paused)); }
-            if (note) note.textContent = (paused ? 'Paused' : 'One numerical path') + ' · ' + (view === 'follow' ? 'fixed scale' : 'whole path');
+            if (note) note.textContent = (paused ? 'Paused' : 'One numerical path') + ' · ' + (view === 'follow' ? 'fixed spatial scale' : 'whole path');
         }
         // A frame whose tiles are not all built yet is repainted on the next
         // animation frame, so a paused view still fills in without one long task.
