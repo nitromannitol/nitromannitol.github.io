@@ -487,7 +487,8 @@ abstract: 'A Brownian particle advected by an incompressible vector field underg
       { type: "Journal", url: "https://doi.org/10.1016/j.aim.2023.109400" },
       { type: "arXiv", url: "https://arxiv.org/abs/2110.07556" },
       { type: "Appendix", url: "manuscripts/appendix.pdf" },
-      { type: "Code", url: "https://github.com/nitromannitol/f-lattice-recursion" }
+      { type: "Code", url: "https://github.com/nitromannitol/f-lattice-recursion" },
+      { type: "Lean", url: "https://github.com/nitromannitol/f-lattice-lean" }
     ],
 abstract: 'The scaling limit of the abelian sandpile is a fully nonlinear elliptic PDE that depends on the lattice. This dependence is expressed through the quadratic growths of integer-valued, lattice-superharmonic functions (see <a href="https://arxiv.org/abs/1611.00411">Section 6 of this survey</a> for an exposition). <a href="https://annals.math.princeton.edu/2017/186-1/p01">Lionel Levine, Wesley Pegden, and Charles Smart showed</a> that the set of integer superharmonic matrices on the square lattice is the downwards closure of an Apollonian circle packing, and they derived a numerical algorithm which can determine the set of integer superharmonic matrices on periodic graphs up to arbitrary precision (see these <a href="https://www.math.cmu.edu/~wes/sandgallery.html">simulations by Pegden</a>). We prove that the set of quadratic growths achievable by integer superharmonic functions on the F-lattice, a periodic subgraph of the square lattice with oriented edges, has the structure of an overlapping circle packing. The proof recursively constructs a distinct pair of recurrent functions for each rational point on a hyperbola. This proves a conjecture of Smart (2013) and completely describes the scaling limit of the Abelian sandpile on the F-lattice.'
 ,
