@@ -33,6 +33,21 @@
   <div class="wrap">
     <main id="main">
       <h1 class="title">AI-generated mathematics</h1>
+      <section class="aim" id="how-to-cite">
+        <h2>How to cite these results</h2>
+        <p class="prose">The proofs on this page were written by AI models. I directed the models and released the results, but I am not the author of these proofs, and they should not be cited as my papers. Cite each one as AI-generated, with its link and its version or the date you accessed it. For example:</p>
+        <ul class="cites">
+          <li>AI-generated text. <span class="t">Kozma&ndash;Nitzan inequalities: proofs and counterexamples.</span> Produced with ChatGPT&nbsp;5.6 Sol and Claude Fable&nbsp;5.1, directed by A.&nbsp;Bou-Rabee. Checked in Lean. <a href="https://nitromannitol.github.io/kn1-verification-b80e9/">https://nitromannitol.github.io/kn1-verification-b80e9/</a>, accessed 16&nbsp;December 2026.</li>
+          <li>AI-generated text. <span class="t">Percolation at criticality.</span> Produced with ChatGPT&nbsp;5.6, directed by A.&nbsp;Bou-Rabee. Checked in Lean. <a href="https://nitromannitol.github.io/site-percolation-7d3f2/">https://nitromannitol.github.io/site-percolation-7d3f2/</a>, accessed 16&nbsp;December 2026.</li>
+          <li>AI-generated text, unverified. <span class="t">Strong KPZ universality for last-passage percolation.</span> Produced with AI agents run by A.&nbsp;Bou-Rabee, Z.&nbsp;Yang and L.&nbsp;Zhang. Version of 16&nbsp;December 2026. <a href="https://github.com/nitromannitol/KPZ-universality">https://github.com/nitromannitol/KPZ-universality</a></li>
+          <li>AI-generated text, unverified. <span class="t">Incompressibility of stationary activated random walk.</span> Produced with GPT-6.3 Astra agents run by A.&nbsp;Bou-Rabee. <a href="https://github.com/nitromannitol/ARW-Critical">https://github.com/nitromannitol/ARW-Critical</a>, accessed 16&nbsp;December 2026.</li>
+        </ul>
+        <p class="prose">The proof of Conjecture&nbsp;3 of Kozma and Nitzan, and with it \(\theta(p_c) = 0\) for bond percolation, is Anthropic's work. For it, cite <a href="https://github.com/anthropics/formal-math">Anthropic's Lean proof</a>.</p>
+        <p class="prose">The paper on first-passage percolation is the exception. It was also written by AI agents, but its byline lists Scott Armstrong and me. Cite it as:</p>
+        <ul class="cites">
+          <li>S.&nbsp;Armstrong and A.&nbsp;Bou-Rabee. <span class="t">Geodesics and the limit shape in planar first-passage percolation.</span> Written by AI agents. Main theorems checked in Lean. <a href="https://github.com/nitromannitol/FPP-Geodesics">https://github.com/nitromannitol/FPP-Geodesics</a>, accessed 16&nbsp;December 2026.</li>
+        </ul>
+      </section>
       <section class="aim">
         <h2>The Kozma&ndash;Nitzan conjectures and \(\theta(p_c) = 0\) for site percolation</h2>
         <p class="prose">Anthropic's Claude, directed by Justin Leder, proved in Lean Conjecture&nbsp;3 of Kozma and Nitzan, which they showed implies that critical Bernoulli bond percolation on \(\mathbb{Z}^d\), <span style="white-space:nowrap">\(d \ge 2\),</span> has no infinite cluster: <span style="white-space:nowrap">\(\theta(p_c) = 0\).</span> Building on it, I directed ChatGPT&nbsp;5.6 to prove the same for site percolation on \(\mathbb{Z}^d\), <span style="white-space:nowrap">\(d \ge 3\),</span> and to prove Kozma and Nitzan's Conjectures 1, 2, 4 and 6 and Questions 5, 7 and 9, each in a form at least as strong as stated.</p>
@@ -44,6 +59,18 @@
         <p class="prose">With Scott Armstrong, I directed AI agents to prove the five theorems of Ahlberg and Hoffman on the structure of geodesic rays in planar first-passage percolation, under both of their assumptions. The agents then extended the results of two recent OpenAI preprints: the limit shape has no corners and no flat edges for every law of independent weights whose smallest value has probability less than \(1/2\) (under moment conditions), not only for Gamma and exponential weights; and there is no bigeodesic, also for stationary weights.</p>
         <p class="prose">The proofs were found by Gemini&nbsp;4 Carbon, Gemini&nbsp;4 Neon and GPT-6.2 Astra agents, and the main theorems are checked in Lean. The Lean was written by Claude Opus&nbsp;5.5, Claude Sonnet&nbsp;5.5 and GPT-6.1 Sol agents.</p>
         <p class="links aim-row"><span><a href="https://github.com/nitromannitol/FPP-Geodesics">Lean formalization</a></span><span><a href="https://github.com/nitromannitol/FPP-Geodesics/blob/main/papers/simplified/Combined/paper.pdf">Paper</a></span><span><a href="https://arxiv.org/abs/1609.02447">Ahlberg and Hoffman's paper</a></span></p>
+      </section>
+      <section class="aim">
+        <h2>Convergence to the directed landscape for random growth models</h2>
+        <p class="prose">With Zongrui Yang and Lingfu Zhang, I directed AI agents that wrote proposed proofs of KPZ universality for three models: planar last-passage percolation and planar first-passage percolation, both with some general weights, and the inviscid Burgers equation with Poisson forcing. For each model the texts claim convergence to the directed landscape of Dauvergne, Ortmann and Vir&aacute;g under the KPZ scaling.</p>
+        <p class="prose">The texts were written by AI models and checked only by other AI models. No person has verified the proofs, and they are not checked in Lean. A second repository holds the complete record of how they were found: every draft, agent log, referee report and failed attempt.</p>
+        <p class="links aim-row"><span><a href="https://github.com/nitromannitol/KPZ-universality">The texts</a></span><span><a href="https://github.com/nitromannitol/KPZ-universality-history">Full record</a></span></p>
+      </section>
+      <section class="aim">
+        <h2>Activated random walk and the stochastic sandpile</h2>
+        <p class="prose">A shared repository in which a group of mathematicians and their AI agents work on activated random walk, the stochastic sandpile and related models. Its goals are to prove more conjectures about these models, to turn what has been proved into explanations that people can read, and to learn how several people and several AI agents can work together on one body of mathematics. The papers so far give proposed proofs of five of the six conjectures of Levine and Silvestri in every dimension. For the sixth, hyperuniformity, they claim that it holds in dimension one and fails in dimensions four and up.</p>
+        <p class="prose">These papers were written by GPT-6.3 Astra agents that I ran, starting on 12 December 2026, and were checked only by AI agents. No proof has yet been verified by a person or in Lean. Anyone can read the repository; to take part, send me your GitHub name.</p>
+        <p class="links aim-row"><span><a href="https://github.com/nitromannitol/ARW-Critical">Repository</a></span><span><a href="https://github.com/nitromannitol/ARW-Critical/blob/main/PROBLEMS.md">Open problems</a></span><span><a href="https://github.com/nitromannitol/ARW-Critical#how-to-take-part">How to take part</a></span></p>
       </section>
     </main>
   </div>
