@@ -21,61 +21,373 @@
     gtag('js', new Date());
     gtag('config', 'G-4VTJ6HLCNX');
   </script>
+
+  <style>
+    #main { gap: 2.75rem; }
+    #main > *, .subject > * { min-width: 0; }
+    #main [id], #main { scroll-margin-top: 8rem; }
+    .opening { display: grid; gap: 1rem; }
+    .opening p { margin: 0; max-width: 72ch; text-wrap: pretty; }
+    .opening .cite-intro {font:400 .9rem/1.55 var(--sans); max-width:80ch; color:var(--muted)}
+    .cite-intro strong {font-weight:600; color:var(--ink)}
+    .subjects { display: grid; grid-template-columns: 1.02fr 1fr 1.04fr 1.09fr; gap: 1rem; margin-top: .75rem; padding: 1.15rem 0 1.25rem; border-block: 1px solid var(--rule); }
+    .subjects a { color: var(--ink); }
+    .subjects a:hover, .return:hover { color: var(--accent); text-decoration: underline; }
+    .subjects div { display: flex; flex-direction: column; align-items: start; gap: .48rem; }
+    .subjects a, .return { font: 400 .87rem/1.4 var(--sans); }
+    .subjects .topic { font-weight: 600; color: var(--accent); margin-bottom: .12rem; }
+    .subject { display: grid; gap: 1.85rem; }
+    .subject-head { display: flex; align-items: baseline; gap: .5rem; justify-content: space-between; }
+    .subject-head h2 { font-size: 1.83rem; letter-spacing: -.015em; margin: 0; }
+    .return { color: var(--muted); font-size: .79rem; white-space: nowrap; }
+    .aim { gap: .75rem; }
+    .aim h3 { margin: 0; font: 600 1.31rem/1.24 var(--serif); text-wrap: balance; }
+    .aim p { margin: 0; }
+    .aim + .aim, #how-to-cite { border-top: 1px solid var(--rule); padding-top: 1.7rem; }
+    .verification { display:flex; align-items:center; gap:.45rem; color:var(--accent); font: 500 .78rem/1.4 var(--sans); }
+    .verification::before { content:""; box-sizing:border-box; border-radius:50%; width:.56rem; height:.56rem; flex:none; background:currentColor; }
+    .unverified { color:var(--muted); }
+    .unverified::before { background:none; border:1.5px solid; }
+    .aim-row a { color:var(--accent); }
+    .aim-row > span { white-space:normal; }
+    #how-to-cite, .aim a { overflow-wrap:anywhere; }
+    @media(max-width: 850px) { .subjects { grid-template-columns: 1fr 1fr; } }
+    @media(max-width: 690px) {
+      #main { gap:2rem; }
+      .subjects { grid-template-columns:1fr; gap:.95rem; }
+      .subjects div { display:flex; flex-direction:row; flex-wrap:wrap; gap:.27rem 1.1rem; }
+      .subjects .topic { width:100%; margin:0; }
+      .subjects a { font-size:.83rem; }
+      .subject-head h2 { font-size:1.55rem; }
+      .subject { gap:1.35rem; }
+      .aim h3 { font-size:1.19rem; }
+      #main [id], #main { scroll-margin-top: 10rem; }
+    }
+    @media print {
+      .topbar, .return, .skip, .subjects {display:none}
+      #main, .subject { display:block }
+      .subject-head, h3 {break-after:avoid}
+      .subject-head {margin: 1.25rem 0 .8rem}
+      .aim {break-inside:avoid; margin-bottom:1.2rem}
+      .aim + .aim, #how-to-cite {padding-top:1rem}
+      body {font-size:11pt; line-height:1.45}
+    }
+
+    .citations {min-width:0; font: 500 .875rem/1.45 var(--sans); color:var(--accent)}
+    .citations summary {cursor:pointer; width:fit-content; text-underline-offset:.2em}
+    .citations summary:hover {text-decoration:underline}
+    .citations summary:focus-visible {outline:2px solid var(--accent); outline-offset:3px}
+    .citations[open]>summary {font-weight:600; margin-bottom:.75rem}
+    .citations .cite-note {color:var(--muted); font-weight:400; max-width:78ch; margin:.6rem 0}
+    .reference {color:var(--ink); border-inline-start:2px solid var(--accent); padding:.65rem 1rem; margin:.75rem 0; background:var(--wash); overflow-wrap:anywhere}
+    .reference .ref-text {font:400 1.035rem/1.5 var(--serif)}
+    .reference .ref-text a {font:400 .825rem/1.4 var(--sans)}
+    .copy-controls {display:flex; flex-wrap:wrap; align-items:center; margin-top:.6rem; gap:.6rem}
+    .copy-controls button {border:1px solid var(--rule); color:var(--accent); background:var(--paper); padding:.48rem .65rem; border-radius:.35rem; font:500 .82rem var(--sans); cursor:pointer}
+    .copy-controls button:hover {border-color:var(--accent)}
+    .copy-controls span {font-weight:400}
+    .bib {margin-top:.55rem; font-size:.8rem; color:var(--muted)}
+    .bib pre {white-space:pre-wrap; overflow-wrap:anywhere; font:400 .8rem/1.5 var(--mono); color:var(--ink); user-select:all}
+    #how-to-cite .prose strong {font-weight:600}
+    @media print {
+      .citations>summary,.copy-controls,.bib,.cite-action {display:none}
+      .reference {background:none; break-inside:avoid; padding-block:0}
+      .reference .ref-text, .citations .cite-note {font-size:10pt}
+      .reference .ref-text a {font-size:8pt}
+      .subject article.aim, #how-to-cite {display:block;break-inside:auto}
+      .subject article.aim>*, #how-to-cite>* {margin-bottom:.45rem}
+      .verification, .subject-head, h3 {break-after:avoid}
+      .cite-note {break-inside:avoid}
+      .reference:has(+ .cite-note) {break-after:avoid}
+      #how-to-cite {break-inside:avoid}
+      .subject article.aim .aim-row {break-after:avoid}
+      .citations .cite-note:first-of-type {break-after:avoid}
+      .subject article.aim>h3 {margin-top:.25rem}
+    }
+  </style>
 </head>
 <body data-page="ai-mathematics">
   <a class="skip" href="#main">Skip to content</a>
   <header class="topbar">
     <div class="wrap">
       <a class="brand" href="./">Ahmed Bou-Rabee</a>
-      <nav aria-label="Site"><ul class="menu"><li><a data-page="publications" href="publications.html">Publications</a></li><li><a data-page="talks" href="talks.html">Talks</a></li><li><a data-page="gallery" href="gallery/">Gallery</a></li><li><a data-page="teaching" href="teaching.html">Teaching</a></li><li><a data-page="code" href="code.html">Code</a></li><li><a data-page="ai-mathematics" href="ai-mathematics.html">AI mathematics</a></li><li><a data-page="lean" href="lean.html">Lean</a></li></ul></nav>
+      <nav aria-label="Site"><ul class="menu"><li><a data-page="publications" href="publications.html">Publications</a></li><li><a data-page="talks" href="talks.html">Talks</a></li><li><a data-page="gallery" href="gallery/">Gallery</a></li><li><a data-page="teaching" href="teaching.html">Teaching</a></li><li><a data-page="code" href="code.html">Code</a></li><li><a data-page="ai-mathematics" aria-current="page" href="ai-mathematics.html">AI mathematics</a></li><li><a data-page="lean" href="lean.html">Lean</a></li></ul></nav>
     </div>
   </header>
   <div class="wrap">
     <main id="main">
-      <h1 class="title">AI-generated mathematics</h1>
+      <div class="opening">
+        <h1 class="title">AI-generated mathematics</h1>
+        <p class="prose">I’m sharing these results because I find the mathematics interesting. There is more here than I can digest right now, but in time I hope to work through each argument and write it up in my own words. If you would like to join me in this, please feel free to send me an email.</p>
+        <p class="prose">I chose the problems I put to the AI models and sometimes suggested an approach. The models wrote the proofs. My own contribution to the mathematical ideas varied but was overall minimal.</p>
+        <p class="prose">I make no claim to authorship or priority.</p>
+        <p class="prose cite-intro"><strong>How to cite.</strong> Cite the work as AI-generated. Do not list the people who ran the models as authors. <span class="cite-action">Open <strong>Cite</strong> under any entry to copy a reference or BibTeX.</span> <a href="#how-to-cite">See an example</a>.</p>
+        <nav class="subjects" id="subjects" aria-label="Browse by subject">
+          <div><a class="topic" href="#percolation">Percolation</a><a href="#site-percolation">Kozma–Nitzan conjectures</a></div>
+          <div><a class="topic" href="#walks">Random walks</a><a href="#vertex-reinforced-walk">Vertex-reinforced walk</a></div>
+          <div><a class="topic" href="#abelian-networks">Abelian networks</a><a href="#sandpile-cluster">Sandpile limit shape</a><a href="#activated-random-walk">Activated random walk</a></div>
+          <div><a class="topic" href="#growth">Random growth</a><a href="#first-passage-percolation">Geodesics and the limit shape</a><a href="#kpz-universality">KPZ universality</a></div>
+        </nav>
+      </div>
+      <section class="subject" aria-labelledby="percolation">
+        <div class="subject-head"><h2 id="percolation">Percolation</h2><a class="return" href="#subjects">All subjects ↑</a></div>
+        <article class="aim" id="site-percolation">
+          <p class="verification">Lean checked</p>
+          <h3>The Kozma&ndash;Nitzan conjectures and \(\theta(p_c) = 0\) for site percolation</h3>
+          <p class="prose">Justin Leder directed Anthropic’s Claude to prove Conjecture&nbsp;3 of Kozma and Nitzan in Lean. By a result of Kozma and Nitzan, it follows that critical Bernoulli bond percolation on \(\mathbb Z^d\) has no infinite cluster for \(d\ge 2\).</p>
+          <p class="prose">Building on that work, I asked ChatGPT&nbsp;5.6 to prove the corresponding result for site percolation in dimensions \(d\ge 3\). It also proved Kozma and Nitzan’s Conjectures&nbsp;1, 2, 4 and&nbsp;6 and answered Questions&nbsp;5, 7 and&nbsp;9, in each case in a form at least as strong as originally stated.</p>
+          <p class="prose">Claude Fable&nbsp;5.1 formalized these additional Kozma&ndash;Nitzan results. ChatGPT&nbsp;5.6, Claude Opus&nbsp;5 and GLM&nbsp;5.3 formalized the site percolation proof. The Lean proofs use only Mathlib.</p>
+          <p class="links aim-row"><span><a href="https://github.com/nitromannitol/percolation-after-anthropic">Lean formalization</a></span><span><a href="https://nitromannitol.github.io/kn1-verification-b80e9/">Proofs of the Kozma&ndash;Nitzan conjectures</a></span><span><a href="https://nitromannitol.github.io/site-percolation-7d3f2/">Extension to site percolation</a></span><span><a href="manuscripts/theta-pc-lecture-notes.pdf">Lecture notes</a></span><span><a href="https://github.com/anthropics/formal-math">Anthropic's Lean proof</a></span></p>
+          <details class="citations" id="cite-site-percolation"><summary>Cite these proofs</summary>
+            <p class="cite-note">Choose the argument you used. For Conjecture&nbsp;3, cite <a href="https://github.com/anthropics/formal-math/tree/795efb86f191735c5481675763537cfb4ff37e55/percolation">Anthropic’s bond percolation proof</a> separately.</p>
+            <div class="reference">
+              <p class="ref-text"><strong>AI-generated text.</strong> <cite>Kozma–Nitzan inequalities: proofs and counterexamples.</cite> Proofs checked in Lean. Version of 5 September 2026. <a href="https://nitromannitol.github.io/kn1-verification-b80e9/">https://nitromannitol.github.io/kn1-verification-b80e9/</a></p>
+              <div class="copy-controls" hidden>
+                <button type="button" data-copy=".ref-text" aria-label="Copy citation for Kozma–Nitzan inequalities: proofs and counterexamples">Copy citation</button>
+                <button type="button" data-copy="pre" aria-label="Copy BibTeX for Kozma–Nitzan inequalities: proofs and counterexamples">Copy BibTeX</button>
+                <span role="status"></span>
+              </div>
+              <details class="bib"><summary>View BibTeX</summary><pre>@misc{ai-kozma-nitzan,
+  author       = {{AI-generated text}},
+  title        = {{Kozma--Nitzan} inequalities: proofs and counterexamples},
+  howpublished = {\url{https://nitromannitol.github.io/kn1-verification-b80e9/}},
+  note         = {Proofs checked in Lean. Version of 5 September 2026},
+  year         = {2026}
+}</pre></details>
+            </div>
+            <div class="reference">
+              <p class="ref-text"><strong>AI-generated text.</strong> <cite>Percolation at criticality.</cite> Site percolation proof checked in Lean. Version of 5 September 2026. <a href="https://nitromannitol.github.io/site-percolation-7d3f2/">https://nitromannitol.github.io/site-percolation-7d3f2/</a></p>
+              <div class="copy-controls" hidden>
+                <button type="button" data-copy=".ref-text" aria-label="Copy citation for Percolation at criticality">Copy citation</button>
+                <button type="button" data-copy="pre" aria-label="Copy BibTeX for Percolation at criticality">Copy BibTeX</button>
+                <span role="status"></span>
+              </div>
+              <details class="bib"><summary>View BibTeX</summary><pre>@misc{ai-site-percolation,
+  author       = {{AI-generated text}},
+  title        = {Percolation at criticality},
+  howpublished = {\url{https://nitromannitol.github.io/site-percolation-7d3f2/}},
+  note         = {Site percolation proof checked in Lean. Version of 5 September 2026},
+  year         = {2026}
+}</pre></details>
+            </div>
+            <p class="cite-note">For the Lean code, use the <a href="https://github.com/nitromannitol/percolation-after-anthropic/blob/main/CITATION.cff">software citation</a>.</p>
+            </details>
+        </article>
+      </section>
+      <section class="subject" aria-labelledby="walks">
+        <div class="subject-head"><h2 id="walks">Random walks</h2><a class="return" href="#subjects">All subjects ↑</a></div>
+        <article class="aim" id="vertex-reinforced-walk">
+          <p class="verification">All 20 results checked in Lean</p>
+          <h3>Quantitative homogenization of the vertex-reinforced walk</h3>
+          <p class="prose">A vertex-reinforced walk is more likely to jump to a neighbor where it has already spent more time. On \(\mathbb Z^d\), \(d\ge 3\), throughout the transient phase, the sequence of vertices visited by the walk converges under diffusive rescaling to Brownian motion. The paper also gives a polynomial rate of homogenization for the associated random conductances.</p>
+          <p class="prose">This work began when I asked GPT-6 Astra to find a new proof and a stronger version of a theorem of Disertori, Spencer and Zirnbauer on the supersymmetric hyperbolic sigma model. I suggested starting from a random walk with drift and revealing the drift one scale at a time.</p>
+          <p class="prose">AI agents, primarily Claude, wrote the paper. Claude Opus&nbsp;5 and&nbsp;5.5, Claude Sonnet&nbsp;5 and&nbsp;5.5, and DeepSeek&nbsp;v4.1 Flash wrote the Lean proofs of all 20 numbered results. Appendix&nbsp;A treats general random conductances and has a separate Lean formalization as well.</p>
+          <p class="links aim-row"><span><a href="https://github.com/nitromannitol/Vertex-Reinforced-Walk-Homogenization">Lean formalization</a></span><span><a href="https://github.com/nitromannitol/Vertex-Reinforced-Walk-Homogenization/blob/main/paper/vrjp.pdf">Paper</a></span><span><a href="https://github.com/nitromannitol/Lattice-High-Contrast-Homogenization">Appendix A in Lean</a></span></p>
+          <details class="citations" id="cite-vertex-reinforced-walk"><summary>Cite this work</summary>
+            <div class="reference">
+              <p class="ref-text"><strong>AI-generated text.</strong> <cite>Quantitative homogenization of the vertex-reinforced walk.</cite> Main results checked in Lean. Version of 16 December 2026. <a href="https://github.com/nitromannitol/Vertex-Reinforced-Walk-Homogenization">https://github.com/nitromannitol/Vertex-Reinforced-Walk-Homogenization</a></p>
+              <div class="copy-controls" hidden>
+                <button type="button" data-copy=".ref-text" aria-label="Copy citation for Quantitative homogenization of the vertex-reinforced walk">Copy citation</button>
+                <button type="button" data-copy="pre" aria-label="Copy BibTeX for Quantitative homogenization of the vertex-reinforced walk">Copy BibTeX</button>
+                <span role="status"></span>
+              </div>
+              <details class="bib"><summary>View BibTeX</summary><pre>@misc{vrw-homogenization,
+  author       = {{AI-generated text}},
+  title        = {Quantitative homogenization of the vertex-reinforced walk},
+  howpublished = {\url{https://github.com/nitromannitol/Vertex-Reinforced-Walk-Homogenization}},
+  note         = {Main results checked in Lean. Version of 16 December 2026},
+  year         = {2026}
+}</pre></details>
+            </div>
+            <p class="cite-note">For the Lean code, use the <a href="https://github.com/nitromannitol/Vertex-Reinforced-Walk-Homogenization/blob/main/CITATION.cff">software citation</a>.</p>
+            </details>
+        </article>
+      </section>
+      <section class="subject" aria-labelledby="abelian-networks">
+        <div class="subject-head"><h2 id="abelian-networks">Abelian networks</h2><a class="return" href="#subjects">All subjects ↑</a></div>
+        <article class="aim" id="sandpile-cluster">
+          <p class="verification">Both theorems checked in Lean</p>
+          <h3>The sandpile on the supercritical percolation cluster</h3>
+          <p class="prose">Start with \(n\) grains of sand at one vertex of the infinite cluster of Bernoulli bond percolation on \(\mathbb Z^d\), with \(d\ge 2\) and \(p_c(d)<p<1\). As \(n\to\infty\), the rescaled sandpile fills a Euclidean ball with constant density. William Cooperman, Paul Dario and I stated this folklore conjecture as <a href="https://arxiv.org/pdf/2303.04736#page=65">Conjecture&nbsp;6.1 in our paper</a>.</p>
+          <p class="prose">I gave GPT-6.3 Astra my notes and earlier partial results and asked it to prove the conjecture. It found a proof and also showed that on the full lattice \(\mathbb Z^d\) the limit shape has flat faces and cannot be a ball. GPT-6.3 Astra wrote the first draft, and Claude Opus&nbsp;5.5 helped revise the exposition.</p>
+          <p class="links aim-row"><span><a href="https://github.com/nitromannitol/Sandpile-Percolation-Ball">Lean formalization</a></span><span><a href="https://github.com/nitromannitol/Sandpile-Percolation-Ball/blob/main/paper/main.pdf">Paper</a></span></p>
+          <details class="citations" id="cite-sandpile-cluster"><summary>Cite this work</summary>
+            <p class="cite-note">This reference is for the AI-generated proofs. For the original conjecture, cite <a href="https://arxiv.org/pdf/2303.04736#page=65">Bou-Rabee, Cooperman and Dario, Conjecture&nbsp;6.1</a>.</p>
+            <div class="reference">
+              <p class="ref-text"><strong>AI-generated proofs.</strong> <cite>The sandpile on the supercritical percolation cluster.</cite> Theorems 1.1 and 1.2 checked in Lean. Repository version of 15 December 2026. <a href="https://github.com/nitromannitol/Sandpile-Percolation-Ball/tree/063c8c425cbda2ab2111b9f65f1a48d15362c72f">https://github.com/nitromannitol/Sandpile-Percolation-Ball/tree/063c8c425cbda2ab2111b9f65f1a48d15362c72f</a></p>
+              <div class="copy-controls" hidden>
+                <button type="button" data-copy=".ref-text" aria-label="Copy citation for The sandpile on the supercritical percolation cluster">Copy citation</button>
+                <button type="button" data-copy="pre" aria-label="Copy BibTeX for The sandpile on the supercritical percolation cluster">Copy BibTeX</button>
+                <span role="status"></span>
+              </div>
+              <details class="bib"><summary>View BibTeX</summary><pre>@misc{ai-sandpile-cluster,
+  author       = {{AI-generated proofs}},
+  title        = {The sandpile on the supercritical percolation cluster},
+  howpublished = {\url{https://github.com/nitromannitol/Sandpile-Percolation-Ball/tree/063c8c425cbda2ab2111b9f65f1a48d15362c72f}},
+  note         = {Theorems 1.1 and 1.2 checked in Lean. Repository version of 15 December 2026},
+  year         = {2026}
+}</pre></details>
+            </div>
+            <p class="cite-note">For the Lean code, use the <a href="https://github.com/nitromannitol/Sandpile-Percolation-Ball/blob/main/CITATION.cff">software citation</a>.</p>
+            </details>
+        </article>
+        <article class="aim" id="activated-random-walk">
+          <p class="verification unverified">Unverified proofs</p>
+          <h3>Activated random walk and the stochastic sandpile</h3>
+          <p class="prose">I asked GPT-6.3 Astra to work through a list of open problems on activated random walk and the stochastic sandpile, including conjectures of Levine and Silvestri. The repository is open to contributions from other mathematicians and their AI agents. So far, GPT-6.3 Astra has written all the papers. Only AI agents have checked the proofs.</p>
+          <p class="links aim-row"><span><a href="https://github.com/nitromannitol/ARW-Critical">Repository</a></span><span><a href="https://github.com/nitromannitol/ARW-Critical/blob/main/PROBLEMS.md">Open problems</a></span><span><a href="https://github.com/nitromannitol/ARW-Critical#how-to-take-part">How to take part</a></span></p>
+          <details class="citations" id="cite-activated-random-walk"><summary>Cite this collection</summary>
+            <p class="cite-note">The reference below covers the collection. For a particular proof, use its title, date and direct link from the <a href="https://github.com/nitromannitol/ARW-Critical/blob/main/PAPERS.md">list of papers</a>. Keep the word “unverified.”</p>
+            <div class="reference">
+              <p class="ref-text"><strong>AI-generated text, unverified.</strong> <cite>Activated random walk and the stochastic sandpile.</cite> Research collection. Repository version of 17 December 2026. <a href="https://github.com/nitromannitol/ARW-Critical/tree/bd140dbc3eabd98c876d65010603ecfd71bb9d9f">https://github.com/nitromannitol/ARW-Critical/tree/bd140dbc3eabd98c876d65010603ecfd71bb9d9f</a></p>
+              <div class="copy-controls" hidden>
+                <button type="button" data-copy=".ref-text" aria-label="Copy citation for Activated random walk and the stochastic sandpile">Copy citation</button>
+                <button type="button" data-copy="pre" aria-label="Copy BibTeX for Activated random walk and the stochastic sandpile">Copy BibTeX</button>
+                <span role="status"></span>
+              </div>
+              <details class="bib"><summary>View BibTeX</summary><pre>@misc{ai-arw-critical,
+  author       = {{AI-generated text, unverified}},
+  title        = {Activated random walk and the stochastic sandpile},
+  howpublished = {\url{https://github.com/nitromannitol/ARW-Critical/tree/bd140dbc3eabd98c876d65010603ecfd71bb9d9f}},
+  note         = {Research collection. Repository version of 17 December 2026},
+  year         = {2026}
+}</pre></details>
+            </div>
+            </details>
+        </article>
+      </section>
+      <section class="subject" aria-labelledby="growth">
+        <div class="subject-head"><h2 id="growth">Random growth</h2><a class="return" href="#subjects">All subjects ↑</a></div>
+        <article class="aim" id="first-passage-percolation">
+          <p class="verification">Main theorems checked in Lean</p>
+          <h3>Geodesics and the limit shape in planar first-passage percolation</h3>
+          <p class="prose">Scott Armstrong and I directed Gemini&nbsp;4 Carbon, Gemini&nbsp;4 Neon and GPT-6.2 Astra. These models proved the five theorems of Ahlberg and Hoffman on geodesic rays in planar first-passage percolation under each of their two sets of assumptions.</p>
+          <p class="prose">The agents also extended two results from recent OpenAI preprints. Under moment conditions, the limit shape has no corners or flat edges for independent, identically distributed weights whose law gives mass less than \(1/2\) to its smallest value. The agents ruled out bigeodesics under both the independent and the stationary hypotheses of Ahlberg and Hoffman.</p>
+          <p class="prose">Claude Opus&nbsp;5.5, Claude Sonnet&nbsp;5.5 and GPT-6.1 Sol formalized the main theorems in Lean.</p>
+          <p class="links aim-row"><span><a href="https://github.com/nitromannitol/FPP-Geodesics">Lean formalization</a></span><span><a href="https://github.com/nitromannitol/FPP-Geodesics/blob/main/papers/simplified/Combined/paper.pdf">Paper</a></span><span><a href="https://arxiv.org/abs/1609.02447">Ahlberg and Hoffman's paper</a></span></p>
+          <details class="citations" id="cite-first-passage-percolation"><summary>Cite this work</summary>
+            <div class="reference">
+              <p class="ref-text"><strong>AI-generated proofs.</strong> <cite>Geodesics and the limit shape in planar first-passage percolation.</cite> Main theorems checked in Lean. Repository version of 3 December 2026. <a href="https://github.com/nitromannitol/FPP-Geodesics/tree/9e730be7ed4d18f8fbc5b5d78447c65f77e258cd">https://github.com/nitromannitol/FPP-Geodesics/tree/9e730be7ed4d18f8fbc5b5d78447c65f77e258cd</a></p>
+              <div class="copy-controls" hidden>
+                <button type="button" data-copy=".ref-text" aria-label="Copy citation for Geodesics and the limit shape in planar first-passage percolation">Copy citation</button>
+                <button type="button" data-copy="pre" aria-label="Copy BibTeX for Geodesics and the limit shape in planar first-passage percolation">Copy BibTeX</button>
+                <span role="status"></span>
+              </div>
+              <details class="bib"><summary>View BibTeX</summary><pre>@misc{ai-fpp-geodesics,
+  author       = {{AI-generated proofs}},
+  title        = {Geodesics and the limit shape in planar first-passage percolation},
+  howpublished = {\url{https://github.com/nitromannitol/FPP-Geodesics/tree/9e730be7ed4d18f8fbc5b5d78447c65f77e258cd}},
+  note         = {Main theorems checked in Lean. Repository version of 3 December 2026},
+  year         = {2026}
+}</pre></details>
+            </div>
+            <p class="cite-note">For the Lean code, use the <a href="https://github.com/nitromannitol/FPP-Geodesics/blob/main/CITATION.cff">software citation</a>.</p>
+            </details>
+        </article>
+        <article class="aim" id="kpz-universality">
+          <p class="verification unverified">Unverified proofs</p>
+          <h3>KPZ universality</h3>
+          <p class="prose">Zongrui Yang, Lingfu Zhang and I are using GPT-6.3 Astra to study convergence to the directed landscape. The three manuscripts below describe the first stage of an ongoing project. No one has verified the proofs in full.</p>
+          <p class="prose"><strong>Initial results.</strong> I asked whether Busemann increments in last-passage percolation have a Brownian limit outside the integrable cases. GPT-6.3 Astra proposed a proof for weights uniformly distributed on \([0,1]\). Zongrui had already used the same model to obtain a proposed proof of convergence to the directed landscape for the Burgers equation with Poisson forcing.</p>
+          <p class="prose">Lingfu’s agents combined the two arguments for planar last-passage percolation, then treated planar first-passage percolation with exponential weights. Zongrui’s agents extended the latter argument to more general weights. Claude Opus&nbsp;5.5 rewrote the three manuscripts in LaTeX.</p>
+          <p class="prose"><strong>Ongoing work.</strong> We are looking for a simpler argument that applies to a wider class of models. The <a href="https://github.com/nitromannitol/KPZ-universality-history/tree/main/unified">newer drafts</a> explore a common proof for several growth models, including directed polymers. These drafts are also unverified.</p>
+          <p class="links aim-row"><span><a href="https://github.com/nitromannitol/KPZ-universality">Three initial manuscripts</a></span><span><a href="https://github.com/nitromannitol/KPZ-universality-history">Project history and ongoing work</a></span></p>
+          <details class="citations" id="cite-kpz-universality"><summary>Cite the three initial manuscripts</summary>
+            <p class="cite-note">Choose the manuscript you used. These references cover the initial three texts. For a later draft, use its own title, date and link from the <a href="https://github.com/nitromannitol/KPZ-universality-history">project history</a>.</p>
+            <div class="reference">
+              <p class="ref-text"><strong>AI-generated text, unverified.</strong> <cite>Strong KPZ universality for last-passage percolation.</cite> Produced with AI agents run by A. Bou-Rabee, Z. Yang and L. Zhang. Version of 16 December 2026. <a href="https://github.com/nitromannitol/KPZ-universality">https://github.com/nitromannitol/KPZ-universality</a></p>
+              <div class="copy-controls" hidden>
+                <button type="button" data-copy=".ref-text" aria-label="Copy citation for Strong KPZ universality for last-passage percolation">Copy citation</button>
+                <button type="button" data-copy="pre" aria-label="Copy BibTeX for Strong KPZ universality for last-passage percolation">Copy BibTeX</button>
+                <span role="status"></span>
+              </div>
+              <details class="bib"><summary>View BibTeX</summary><pre>@misc{kpz-ai-lpp,
+  author       = {{AI-generated text, unverified}},
+  title        = {Strong {KPZ} universality for last-passage percolation},
+  howpublished = {\url{https://github.com/nitromannitol/KPZ-universality}},
+  note         = {Produced with AI agents run by A. Bou-Rabee, Z. Yang and L. Zhang. Version of 16 December 2026},
+  year         = {2026}
+}</pre></details>
+            </div>
+            <div class="reference">
+              <p class="ref-text"><strong>AI-generated text, unverified.</strong> <cite>Strong KPZ universality for planar first-passage percolation.</cite> Produced with AI agents run by A. Bou-Rabee, Z. Yang and L. Zhang. Version of 16 December 2026. <a href="https://github.com/nitromannitol/KPZ-universality">https://github.com/nitromannitol/KPZ-universality</a></p>
+              <div class="copy-controls" hidden>
+                <button type="button" data-copy=".ref-text" aria-label="Copy citation for Strong KPZ universality for planar first-passage percolation">Copy citation</button>
+                <button type="button" data-copy="pre" aria-label="Copy BibTeX for Strong KPZ universality for planar first-passage percolation">Copy BibTeX</button>
+                <span role="status"></span>
+              </div>
+              <details class="bib"><summary>View BibTeX</summary><pre>@misc{kpz-ai-fpp,
+  author       = {{AI-generated text, unverified}},
+  title        = {Strong {KPZ} universality for planar first-passage percolation},
+  howpublished = {\url{https://github.com/nitromannitol/KPZ-universality}},
+  note         = {Produced with AI agents run by A. Bou-Rabee, Z. Yang and L. Zhang. Version of 16 December 2026},
+  year         = {2026}
+}</pre></details>
+            </div>
+            <div class="reference">
+              <p class="ref-text"><strong>AI-generated text, unverified.</strong> <cite>Convergence from the Burgers equation to the directed landscape.</cite> Produced with AI agents run by A. Bou-Rabee, Z. Yang and L. Zhang. Version of 16 December 2026. <a href="https://github.com/nitromannitol/KPZ-universality">https://github.com/nitromannitol/KPZ-universality</a></p>
+              <div class="copy-controls" hidden>
+                <button type="button" data-copy=".ref-text" aria-label="Copy citation for Convergence from the Burgers equation to the directed landscape">Copy citation</button>
+                <button type="button" data-copy="pre" aria-label="Copy BibTeX for Convergence from the Burgers equation to the directed landscape">Copy BibTeX</button>
+                <span role="status"></span>
+              </div>
+              <details class="bib"><summary>View BibTeX</summary><pre>@misc{kpz-ai-burgers,
+  author       = {{AI-generated text, unverified}},
+  title        = {Convergence from the {B}urgers equation to the directed landscape},
+  howpublished = {\url{https://github.com/nitromannitol/KPZ-universality}},
+  note         = {Produced with AI agents run by A. Bou-Rabee, Z. Yang and L. Zhang. Version of 16 December 2026},
+  year         = {2026}
+}</pre></details>
+            </div>
+            </details>
+        </article>
+      </section>
       <section class="aim" id="how-to-cite">
         <h2>How to cite these results</h2>
-        <p class="prose">The proofs on this page were written by AI models. We directed the models, but we are not their authors, and they should not be cited as our papers. We post them to make the results public and share them, not to claim priority. I post on arXiv only papers that I have written and fully understood. The results here, on the other hand, are AI output that I am in the process of understanding. These GitHub repositories are public works in progress, so that anyone can see how much of the work was done by AI and how much by people.</p>
-        <p class="prose">Cite each result as AI-generated, with its link and date. For example:</p>
+        <p class="prose"><strong>In the text,</strong> identify the result and say what has been checked. For example, “An AI-generated manuscript proposes a proof of strong KPZ universality for last-passage percolation. The proof remains unverified.”</p>
+        <p class="prose"><strong>In the bibliography,</strong> use the citation for the specific text you read. Keep the AI attribution, verification status, version date and link. The people who ran the models may be named in a note.</p>
         <ul class="cites">
           <li>AI-generated text, unverified. <span class="t">Strong KPZ universality for last-passage percolation.</span> Produced with AI agents run by A.&nbsp;Bou-Rabee, Z.&nbsp;Yang and L.&nbsp;Zhang. Version of 16&nbsp;December 2026. <a href="https://github.com/nitromannitol/KPZ-universality">https://github.com/nitromannitol/KPZ-universality</a></li>
         </ul>
-        <p class="prose">Conjecture&nbsp;3 of Kozma and Nitzan is Anthropic's work: cite <a href="https://github.com/anthropics/formal-math">Anthropic's Lean proof</a>.</p>
-      </section>
-      <section class="aim">
-        <h2>The Kozma&ndash;Nitzan conjectures and \(\theta(p_c) = 0\) for site percolation</h2>
-        <p class="prose">Anthropic's Claude, directed by Justin Leder, proved in Lean Conjecture&nbsp;3 of Kozma and Nitzan, which they showed implies that critical Bernoulli bond percolation on \(\mathbb{Z}^d\), <span style="white-space:nowrap">\(d \ge 2\),</span> has no infinite cluster: <span style="white-space:nowrap">\(\theta(p_c) = 0\).</span> Building on it, I directed ChatGPT&nbsp;5.6 to prove the same for site percolation on \(\mathbb{Z}^d\), <span style="white-space:nowrap">\(d \ge 3\),</span> and to prove Kozma and Nitzan's Conjectures 1, 2, 4 and 6 and Questions 5, 7 and 9, each in a form at least as strong as stated.</p>
-        <p class="prose">All of these proofs are checked in Lean, using only Mathlib. The Lean was written by Claude Fable&nbsp;5.1 (the Kozma&ndash;Nitzan results) and by ChatGPT&nbsp;5.6, Claude Opus&nbsp;5 and GLM&nbsp;5.3 (site percolation).</p>
-        <p class="links aim-row"><span><a href="https://github.com/nitromannitol/percolation-after-anthropic">Lean formalization</a></span><span><a href="https://nitromannitol.github.io/kn1-verification-b80e9/">Proofs of the Kozma&ndash;Nitzan conjectures</a></span><span><a href="https://nitromannitol.github.io/site-percolation-7d3f2/">Extension to site percolation</a></span><span><a href="manuscripts/theta-pc-lecture-notes.pdf">Lecture notes</a></span><span><a href="https://github.com/anthropics/formal-math">Anthropic's Lean proof</a></span></p>
-      </section>
-      <section class="aim">
-        <h2>Geodesics and the limit shape in planar first-passage percolation</h2>
-        <p class="prose">With Scott Armstrong, I directed AI agents to prove the five theorems of Ahlberg and Hoffman on the structure of geodesic rays in planar first-passage percolation, under both of their assumptions. The agents then extended the results of two recent OpenAI preprints: the limit shape has no corners and no flat edges for every law of independent weights whose smallest value has probability less than \(1/2\) (under moment conditions), not only for Gamma and exponential weights; and there is no bigeodesic, also for stationary weights.</p>
-        <p class="prose">The proofs were found by Gemini&nbsp;4 Carbon, Gemini&nbsp;4 Neon and GPT-6.2 Astra agents, and the main theorems are checked in Lean. The Lean was written by Claude Opus&nbsp;5.5, Claude Sonnet&nbsp;5.5 and GPT-6.1 Sol agents.</p>
-        <p class="links aim-row"><span><a href="https://github.com/nitromannitol/FPP-Geodesics">Lean formalization</a></span><span><a href="https://github.com/nitromannitol/FPP-Geodesics/blob/main/papers/simplified/Combined/paper.pdf">Paper</a></span><span><a href="https://arxiv.org/abs/1609.02447">Ahlberg and Hoffman's paper</a></span></p>
-      </section>
-      <section class="aim">
-        <h2>The sandpile on the supercritical percolation cluster</h2>
-        <p class="prose">I directed AI agents to prove that on the infinite cluster of supercritical bond percolation on \(\mathbb{Z}^d\), <span style="white-space:nowrap">\(d \ge 2\),</span> the sandpile started from \(n\) grains at one vertex fills a Euclidean ball as \(n \to \infty\). They also proved that on \(\mathbb{Z}^d\) the limit shape is not a ball. Both theorems are checked in Lean.</p>
-        <p class="links aim-row"><span><a href="https://github.com/nitromannitol/Sandpile-Percolation-Ball">Lean formalization</a></span><span><a href="https://github.com/nitromannitol/Sandpile-Percolation-Ball/blob/main/paper/main.pdf">Paper</a></span><span><a href="https://arxiv.org/abs/2303.04736">Bou-Rabee, Cooperman and Dario's paper</a></span></p>
-      </section>
-      <section class="aim" id="vertex-reinforced-walk">
-        <h2>Quantitative homogenization of the vertex-reinforced walk</h2>
-        <p class="prose">A vertex-reinforced walk is more likely to jump to a neighbor where it has already spent more time. On \(\mathbb{Z}^d\), <span style="white-space:nowrap">\(d \ge 3\),</span> AI agents proved that throughout the transient phase the sequence of vertices visited by the walk converges, after diffusive rescaling, to Brownian motion. They also obtained a polynomial rate of homogenization for the associated random conductances.</p>
-        <p class="prose">The agents wrote the paper and formalized all 20 numbered results in Lean. Appendix&nbsp;A treats general random conductances and also has a separate Lean formalization.</p>
-        <p class="links aim-row"><span><a href="https://github.com/nitromannitol/Vertex-Reinforced-Walk-Homogenization">Lean formalization</a></span><span><a href="https://github.com/nitromannitol/Vertex-Reinforced-Walk-Homogenization/blob/main/paper/vrjp.pdf">Paper</a></span><span><a href="https://github.com/nitromannitol/Lattice-High-Contrast-Homogenization">Appendix A in Lean</a></span></p>
-      </section>
-      <section class="aim">
-        <h2>KPZ universality</h2>
-        <p class="prose">With Zongrui Yang and Lingfu Zhang, I directed AI agents that wrote proposed proofs of convergence to the directed landscape for planar last-passage percolation, planar first-passage percolation and the Burgers equation with Poisson forcing. No person has verified them.</p>
-        <p class="links aim-row"><span><a href="https://github.com/nitromannitol/KPZ-universality">The texts</a></span><span><a href="https://github.com/nitromannitol/KPZ-universality-history">Complete record</a></span></p>
-      </section>
-      <section class="aim">
-        <h2>Activated random walk and the stochastic sandpile</h2>
-        <p class="prose">A shared repository for work on these models by mathematicians and their AI agents, organized around the conjectures of Levine and Silvestri. Its papers so far were written by GPT-6.3 Astra agents that I ran. No person has verified them.</p>
-        <p class="links aim-row"><span><a href="https://github.com/nitromannitol/ARW-Critical">Repository</a></span><span><a href="https://github.com/nitromannitol/ARW-Critical/blob/main/PROBLEMS.md">Open problems</a></span><span><a href="https://github.com/nitromannitol/ARW-Critical#how-to-take-part">How to take part</a></span></p>
+        <p class="prose"><strong>If you use the Lean code,</strong> cite the software separately using the repository’s citation file. For Conjecture&nbsp;3 of Kozma and Nitzan, cite <a href="https://github.com/anthropics/formal-math">Anthropic’s Lean proof</a>.</p>
+        <p class="prose">The public GitHub repositories are works in progress. Their histories show what the models did and where people intervened. I post a paper on arXiv only if I have written it and fully understand it.</p>
+        <a class="return" href="#subjects">All subjects ↑</a>
       </section>
     </main>
   </div>
+<script>
+  document.querySelectorAll('.copy-controls').forEach(bar => {
+    bar.hidden = false;
+    bar.addEventListener('click', async event => {
+      const button = event.target.closest('[data-copy]');
+      if (!button) return;
+      const field = bar.closest('.reference').querySelector(button.dataset.copy);
+      const status = bar.querySelector('[role="status"]');
+      status.textContent = '';
+      try {
+        await navigator.clipboard.writeText(field.textContent);
+        status.textContent = field.tagName === 'PRE' ? 'BibTeX copied' : 'Citation copied';
+      } catch {
+        const panel = field.closest('.bib');
+        if (panel) panel.open = true;
+        const range = document.createRange();
+        range.selectNodeContents(field);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = 'Text selected. Use your device’s Copy command.';
+      }
+    });
+  });
+  const citePanels = [...document.querySelectorAll('.citations')];
+  let previous;
+  window.addEventListener('beforeprint', () => {
+    previous = citePanels.map(panel => panel.open);
+    citePanels.forEach(panel => { panel.open = true; });
+  });
+  window.addEventListener('afterprint', () => {
+    if (previous) citePanels.forEach((panel, i) => { panel.open = previous[i]; });
+  });
+</script>
 </body>
 </html>
