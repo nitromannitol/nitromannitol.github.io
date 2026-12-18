@@ -123,7 +123,7 @@
         <p class="prose">I make no claim to authorship or priority.</p>
         <p class="prose cite-intro"><strong>How to cite.</strong> Cite the work as AI-generated. Do not list the people who ran the models as authors. <span class="cite-action">Open <strong>Cite</strong> under any entry to copy a reference or BibTeX.</span> <a href="#how-to-cite">See an example</a>.</p>
         <nav class="subjects" id="subjects" aria-label="Browse by subject">
-          <div><a class="topic" href="#percolation">Percolation</a><a href="#site-percolation">Kozma–Nitzan conjectures</a></div>
+          <div><a class="topic" href="#percolation">Percolation</a><a href="#site-percolation">Kozma–Nitzan conjectures</a><a href="#quantum-bond-percolation">Quantum bond percolation</a></div>
           <div><a class="topic" href="#walks">Random walks</a><a href="#vertex-reinforced-walk">Vertex-reinforced walk</a><a href="#random-manhattan-walk">Random Manhattan walk</a></div>
           <div><a class="topic" href="#hamilton-jacobi">Hamilton–Jacobi equations</a><a href="#hamilton-jacobi-finite-range">Nonconvex homogenization</a><a href="#percolation-games">Percolation games</a></div>
           <div><a class="topic" href="#abelian-networks">Abelian networks</a><a href="#sandpile-cluster">Sandpile limit shape</a><a href="#activated-random-walk">Activated random walk</a></div>
@@ -172,6 +172,30 @@
 }</pre></details>
             </div>
             <p class="cite-note">For the Lean code, use the <a href="https://github.com/nitromannitol/percolation-after-anthropic/blob/main/CITATION.cff">software citation</a>.</p>
+            </details>
+        </article>
+        <article class="aim" id="quantum-bond-percolation">
+          <p class="verification">All numbered results checked in Lean</p>
+          <h3>Band-edge localization for quantum bond percolation</h3>
+          <p class="prose">Keep each bond of \(\mathbb Z^d\) independently with probability \(p\in(0,1)\), and let a quantum particle hop between neighboring sites only along the kept bonds. In every dimension \(d\ge2\), the paper proves that the states in an interval at the bottom of the spectrum have an orthonormal basis of exponentially decaying eigenfunctions, on the whole lattice and on every cluster. In this interval the amplitude for travel from a given site decays exponentially with distance, uniformly in time. Above the percolation threshold, the eigenfunctions on the infinite cluster also decay exponentially in graph distance.</p>
+          <p class="prose">Lingfu Zhang and I posed the problem together. I gave GPT-6.3 Astra our project notes and asked it to prove or disprove localization near the bottom of the spectrum on the square lattice, and later to treat higher dimensions. My mathematical input was minimal. GPT-6.3 Astra developed the proofs and revised them with GPT-6.2 Sol. Every numbered result is formalized in Lean, taking as hypotheses the spectral theorem and two published results on percolation.</p>
+          <p class="links aim-row"><span><a href="https://github.com/nitromannitol/Quantum-Bond-Percolation">Lean formalization</a></span><span><a href="https://github.com/nitromannitol/Quantum-Bond-Percolation/blob/main/paper/band-edge-localization.pdf">Paper</a></span></p>
+          <details class="citations" id="cite-quantum-bond-percolation"><summary>Cite this work</summary>
+            <div class="reference">
+              <p class="ref-text"><strong>AI-generated text.</strong> <cite>Band-edge localization for quantum bond percolation.</cite> All numbered results checked in Lean, assuming the spectral theorem and two published results on percolation. Version of 18 December 2026. <a href="https://github.com/nitromannitol/Quantum-Bond-Percolation">https://github.com/nitromannitol/Quantum-Bond-Percolation</a></p>
+              <div class="copy-controls" hidden>
+                <button type="button" data-copy=".ref-text" aria-label="Copy citation for Band-edge localization for quantum bond percolation">Copy citation</button>
+                <button type="button" data-copy="pre" aria-label="Copy BibTeX for Band-edge localization for quantum bond percolation">Copy BibTeX</button>
+                <span role="status"></span>
+              </div>
+              <details class="bib"><summary>View BibTeX</summary><pre>@misc{quantum-bond-percolation-ai,
+  author       = {{AI-generated text}},
+  title        = {Band-edge localization for quantum bond percolation},
+  howpublished = {\url{https://github.com/nitromannitol/Quantum-Bond-Percolation}},
+  note         = {All numbered results checked in Lean, assuming the spectral theorem and two published results on percolation. Version of 18 December 2026},
+  year         = {2026}
+}</pre></details>
+            </div>
             </details>
         </article>
       </section>
