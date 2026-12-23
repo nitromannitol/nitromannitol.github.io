@@ -46,8 +46,8 @@
     .aim + .aim, #how-to-cite { border-top: 1px solid var(--rule); padding-top: 1.7rem; }
     .verification { display:flex; align-items:center; gap:.45rem; color:var(--accent); font: 500 .78rem/1.4 var(--sans); }
     .verification::before { content:""; box-sizing:border-box; border-radius:50%; width:.56rem; height:.56rem; flex:none; background:currentColor; }
-    .unverified { color:var(--muted); }
-    .unverified::before { background:none; border:1.5px solid; }
+    .in-progress { color:var(--muted); }
+    .in-progress::before { background:linear-gradient(90deg, currentColor 50%, transparent 50%); border:1.5px solid; }
     .aim-row a { color:var(--accent); }
     .aim-row > span { white-space:normal; }
     #how-to-cite, .aim a { overflow-wrap:anywhere; }
@@ -228,9 +228,9 @@
             </details>
         </article>
         <article class="aim" id="random-manhattan-walk">
-          <p class="verification unverified">Unverified proofs</p>
+          <p class="verification in-progress">Verification in progress</p>
           <h3>Quenched return probabilities and displacement for the random Manhattan walk</h3>
-          <p class="prose">Orient each row and each column of \(\mathbb Z^2\) independently by a fair sign. From each site the walk steps one unit along its row or along its column, with equal probability, in the direction of that line. The text claims that for almost every orientation the probability of being back at the origin at time \(t\) is of order \(t^{-4/3}\), and that the walk travels a distance of order \(t^{2/3}\). It also claims a joint scaling limit built from two Brownian paths and an annealed local limit theorem. No one has verified the proofs.</p>
+          <p class="prose">Orient each row and each column of \(\mathbb Z^2\) independently by a fair sign. From each site the walk steps one unit along its row or along its column, with equal probability, in the direction of that line. The text claims that for almost every orientation the probability of being back at the origin at time \(t\) is of order \(t^{-4/3}\), and that the walk travels a distance of order \(t^{2/3}\). It also claims a joint scaling limit built from two Brownian paths and an annealed local limit theorem.</p>
           <p class="prose">On 11 December 2026, GPT-6.3 Astra wrote a manuscript for me with a proposed proof that the annealed mean-square displacement is of order \(t^{4/3}\). On 17 December, Yuval Peres shared a ChatGPT text that added return probabilities and displacement to it. GPT-6.3 Astra agents audited and repaired the combined text, then ran three rounds of simplification. The text ends with an account of how it was produced and a transcript of the prompts.</p>
           <p class="links aim-row"><span><a href="https://github.com/nitromannitol/Random-Manhattan-Walk/blob/main/random-manhattan-walk.pdf">Text</a></span><span><a href="https://github.com/nitromannitol/Random-Manhattan-Walk">Repository</a></span></p>
           <details class="citations" id="cite-random-manhattan-walk"><summary>Cite this work</summary>
@@ -332,7 +332,7 @@
             </details>
         </article>
         <article class="aim" id="activated-random-walk">
-          <p class="verification unverified">Unverified proofs</p>
+          <p class="verification in-progress">Verification in progress</p>
           <h3>Activated random walk and the stochastic sandpile</h3>
           <p class="prose">I asked GPT-6.3 Astra to work through a list of open problems on activated random walk and the stochastic sandpile, including conjectures of Levine and Silvestri. The repository is open to contributions from other mathematicians and their AI agents. So far, GPT-6.3 Astra has written all the papers. Only AI agents have checked the proofs.</p>
           <p class="links aim-row"><span><a href="https://github.com/nitromannitol/ARW-Critical">Repository</a></span><span><a href="https://github.com/nitromannitol/ARW-Critical/blob/main/PROBLEMS.md">Open problems</a></span><span><a href="https://github.com/nitromannitol/ARW-Critical#how-to-take-part">How to take part</a></span></p>
@@ -410,12 +410,12 @@
             </details>
         </article>
         <article class="aim" id="kpz-universality">
-          <p class="verification unverified">Unverified proofs</p>
+          <p class="verification in-progress">Verification in progress</p>
           <h3>KPZ universality</h3>
-          <p class="prose">Zongrui Yang, Lingfu Zhang and I are using GPT-6.3 Astra to study convergence to the directed landscape. The manuscripts below describe the first stages of an ongoing project. No one has verified the proofs in full.</p>
+          <p class="prose">Zongrui Yang, Lingfu Zhang and I are using GPT-6.3 Astra to study convergence to the directed landscape. The manuscripts below describe the first stages of an ongoing project.</p>
           <p class="prose"><strong>Initial results.</strong> I asked whether Busemann increments in last-passage percolation have a Brownian limit outside the integrable cases. GPT-6.3 Astra proposed a proof for weights uniformly distributed on \([0,1]\). Zongrui had already used the same model to obtain a proposed proof of convergence to the directed landscape for the Burgers equation with Poisson forcing.</p>
           <p class="prose">Lingfu’s agents combined the two arguments for planar last-passage percolation, then treated planar first-passage percolation with exponential weights. Zongrui’s agents extended the latter argument to more general weights. Claude Opus&nbsp;5.5 rewrote the three manuscripts in LaTeX.</p>
-          <p class="prose"><strong>Ongoing work.</strong> We are looking for a simpler argument that applies to a wider class of models. The <a href="https://github.com/nitromannitol/KPZ-universality-history/tree/main/unified">newer drafts</a> explore a common proof for several growth models, including directed polymers. These drafts are also unverified.</p>
+          <p class="prose"><strong>Ongoing work.</strong> We are looking for a simpler argument that applies to a wider class of models. The <a href="https://github.com/nitromannitol/KPZ-universality-history/tree/main/unified">newer drafts</a> explore a common proof for several growth models, including directed polymers.</p>
           <p class="links aim-row"><span><a href="https://github.com/nitromannitol/KPZ-universality">The manuscripts</a></span><span><a href="https://github.com/nitromannitol/KPZ-universality-history">Project history and ongoing work</a></span></p>
           <details class="citations" id="cite-kpz-universality"><summary>Cite the three manuscripts</summary>
             <p class="cite-note">Choose the manuscript you used. These references cover the three longer texts in KPZ-universality. For a later draft, use its own title, date and link from the <a href="https://github.com/nitromannitol/KPZ-universality-history">project history</a>.</p>

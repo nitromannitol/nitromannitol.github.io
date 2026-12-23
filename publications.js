@@ -418,7 +418,8 @@ abstract: 'A Brownian particle advected by an incompressible vector field underg
     links: [
       { type: "Journal", url: "https://doi.org/10.1090/tran/9264" },
       { type: "arXiv", url: "https://arxiv.org/abs/2303.04736" },
-      { type: "Lean", url: "https://github.com/nitromannitol/Percolation-Rigidity" }
+      { type: "Lean", url: "https://github.com/nitromannitol/Percolation-Rigidity" },
+      { type: "Answers", label: "Proof of Conjecture 6.1", url: "https://github.com/nitromannitol/Sandpile-Percolation-Ball" }
     ],
   abstract: 'Harmonic functions of polynomial growth on R<sup>d</sup> are polynomials. <a href="https://arxiv.org/abs/1609.09431">Scott Armstrong and Paul Dario</a> proved the analogue of this fact on the supercritical percolation cluster, using the fact that, on large scales, the cluster resembles R<sup>d</sup>. However, in models such as the <a href="https://arxiv.org/abs/1109.0449?context=math">Ising model</a>, the <a href="https://arxiv.org/abs/1012.4809">abelian sandpile</a>, and <a href="https://arxiv.org/abs/1508.04284">Anderson localization</a>, small-scale changes in the graph induce qualitatively distinct global behavior. Motivated by this, we prove three theorems on the supercritical cluster that do not hold on Z<sup>d</sup>. Using quantitative homogenization, we show the absence of non-constant Lipschitz harmonic functions and the absence of non-constant integer-valued harmonic functions of at most linear growth. In dimension 2, we also show that a function harmonic outside a finite set, with integer-valued graph Laplacian and uniform decay faster than 1/|x|, must have finite support. We expect these results and our techniques will help in understanding other models on the cluster. (The final section includes many conjectures and partial results regarding the abelian sandpile on the cluster.)',
     thumbnail: "images/lipschitz-percolation-harmonic.png",
@@ -558,7 +559,8 @@ abstract: 'The scaling limit of the abelian sandpile is a fully nonlinear ellipt
       { type: "Journal", url: "https://doi.org/10.1007/s00220-022-04322-z" },
       { type: "arXiv", url: "https://arxiv.org/abs/2009.05968" },
       { type: "Code", url: "https://github.com/nitromannitol/arbitrarydim_sandpiles" },
-      { type: "Lean", url: "https://github.com/nitromannitol/Dynamic-Dimensional-Reduction" }
+      { type: "Lean", url: "https://github.com/nitromannitol/Dynamic-Dimensional-Reduction" },
+      { type: "Answers", label: "Results on Problems 1.2–1.4", url: "https://github.com/nitromannitol/ARW-Critical/tree/main/lean/dimensional-reduction" }
     ],
 abstract: 'Dimensional reduction in sandpiles, the property that central cross sections of d-dimensional sandpiles coincide almost exactly with (d&minus;1)-dimensional sandpiles, has been known experimentally since <a href="references/LKG.pdf">at least 1990</a>. We prove the dimensional reduction conjecture of Fey, Levine, and Peres (2010) on the hypercube. The proof shows that dimensional reduction, symmetry, and regularity of the Abelian sandpile persist during the parallel toppling process.',
     thumbnail: "images/dim_reduction.png",
@@ -581,7 +583,8 @@ abstract: 'Dimensional reduction in sandpiles, the property that central cross s
       { type: "Journal", url: "https://doi.org/10.1214/21-AOP1528" },
       { type: "arXiv", url: "https://arxiv.org/abs/1909.07849" },
       { type: "Lean", url: "https://github.com/nitromannitol/Random-Abelian-Sandpile" },
-      { type: "Pictures", url: "https://twitter.com/sandpileofthed1" }
+      { type: "Pictures", url: "https://twitter.com/sandpileofthed1" },
+      { type: "Answers", label: "Answer to the question in Section 9.3", url: "https://github.com/nitromannitol/ARW-Critical/tree/main/lean/odometer-growth" }
     ],
         abstract:"We prove that Abelian sandpiles on Z<sup>d</sup> with random initial states converge almost surely to unique scaling limits. The scaling limit is the Laplacian of the solution to an elliptic obstacle problem with two operators: one depends on the distribution of the randomness, and the other is the one appearing in the scaling limit of the single source sandpile. The proof follows the Armstrong-Smart program for stochastic homogenization of uniformly elliptic equations.",
     thumbnail: "gallery/plates/random-convergence-hero.png",
