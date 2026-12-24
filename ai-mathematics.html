@@ -200,27 +200,28 @@
         </article>
         <article class="aim" id="percolation-rigidity">
           <p class="verification">Checked in Lean</p>
-          <h3>Three problems on harmonic functions on the percolation cluster</h3>
-          <p class="prose">William Cooperman, Paul Dario and I posed Problems&nbsp;1.5 to&nbsp;1.7 in <a href="https://arxiv.org/abs/2303.04736">our paper on harmonic functions on the supercritical percolation cluster</a>. Let \(d\ge 2\) and \(p_c(d)&lt;p&lt;1\), and let \(\mathcal C_\infty\) be the infinite cluster of Bernoulli bond percolation on \(\mathbb Z^d\). The answers hold almost surely.</p>
+          <h3>Four problems on harmonic functions on the percolation cluster</h3>
+          <p class="prose">William Cooperman, Paul Dario and I posed Problems&nbsp;1.4 to&nbsp;1.7 in <a href="https://arxiv.org/abs/2303.04736">our paper on harmonic functions on the supercritical percolation cluster</a>. Let \(d\ge 2\) and \(p_c(d)&lt;p&lt;1\), and let \(\mathcal C_\infty\) be the infinite cluster of Bernoulli bond percolation on \(\mathbb Z^d\). The answers hold almost surely.</p>
+          <p class="prose"><strong>Problem 1.4.</strong> The printed statement is true in every dimension \(d\ge 2\): every integer-valued harmonic function on \(\mathcal C_\infty\) is constant, with no assumption on its growth.</p>
           <p class="prose"><strong>Problem 1.5.</strong> The printed statement is false for \(d\ge 3\). If \(-\Delta u=f\) with \(f\) integer-valued and finitely supported, and \(u(x)=o(|x|^{1-d})\), then \(u\) has finite support. This rate is sharp.</p>
           <p class="prose"><strong>Problem 1.6.</strong> The printed statement is false for \(d\ge 3\), because the cluster has dead ends. Call an edge forced if there is a finite set \(K\) of sites containing both of its ends such that every function harmonic on \(K\) has zero gradient on the edge. If \(u\) is harmonic outside a finite set and tends to zero at infinity, and the edges that are not forced and on which \(\nabla u=0\) have positive upper density, then \(u\) has finite support.</p>
           <p class="prose"><strong>Problem 1.7.</strong> The printed statement is false in every dimension \(d\ge 2\): there is a nonconstant harmonic function on \(\mathcal C_\infty\) that is bounded on a set of sites of positive density. In the plane there is one that equals 0 on a set of positive density and 1 on another.</p>
-          <p class="prose">GPT-6.2 Astra found the proofs for Problems&nbsp;1.5 and&nbsp;1.6 and for Problem&nbsp;1.7 in the plane, and GPT-6.3 Astra found the one for Problem&nbsp;1.7 in every dimension. Claude models wrote the new Lean code, which also uses files from earlier public libraries listed in the repository.</p>
-          <p class="links aim-row"><span><a href="https://github.com/nitromannitol/Percolation-Rigidity-Questions">Lean formalization</a></span><span><a href="https://github.com/nitromannitol/Percolation-Rigidity-Questions/blob/main/paper/rapid-decay.pdf">Text on 1.5 and 1.6</a></span><span><a href="https://github.com/nitromannitol/Percolation-Rigidity-Questions/blob/main/paper/zero-sets.pdf">Text on 1.7 in the plane</a></span><span><a href="https://github.com/nitromannitol/Percolation-Rigidity-Questions/blob/main/paper/small-values.pdf">Text on 1.7 in every dimension</a></span><span><a href="https://arxiv.org/abs/2303.04736">Paper with the problems</a></span></p>
+          <p class="prose">GPT-6.2 Astra found the proofs for Problems&nbsp;1.5 and&nbsp;1.6 and for Problem&nbsp;1.7 in the plane, and GPT-6.3 Astra found the one for Problem&nbsp;1.7 in every dimension. The proof for Problem&nbsp;1.4 is also AI-generated. Claude models wrote the new Lean code, which also uses files from earlier public libraries listed in the repository.</p>
+          <p class="links aim-row"><span><a href="https://github.com/nitromannitol/Percolation-Rigidity-Questions">Lean formalization</a></span><span><a href="https://github.com/nitromannitol/Percolation-Rigidity-Questions/blob/main/paper/integer-rigidity.pdf">Text on 1.4</a></span><span><a href="https://github.com/nitromannitol/Percolation-Rigidity-Questions/blob/main/paper/rapid-decay.pdf">Text on 1.5 and 1.6</a></span><span><a href="https://github.com/nitromannitol/Percolation-Rigidity-Questions/blob/main/paper/zero-sets.pdf">Text on 1.7 in the plane</a></span><span><a href="https://github.com/nitromannitol/Percolation-Rigidity-Questions/blob/main/paper/small-values.pdf">Text on 1.7 in every dimension</a></span><span><a href="https://arxiv.org/abs/2303.04736">Paper with the problems</a></span></p>
           <details class="citations" id="cite-percolation-rigidity"><summary>Cite this work</summary>
             <p class="cite-note">This reference is for the AI-generated answers. For the problems, cite <a href="https://doi.org/10.1090/tran/9264">Bou-Rabee, Cooperman and Dario (2025)</a>.</p>
             <div class="reference">
-              <p class="ref-text"><strong>AI-generated proofs.</strong> <cite>Problems 1.5 to 1.7 on the supercritical percolation cluster.</cite> Checked in Lean. Repository version of 23 December 2026. <a href="https://github.com/nitromannitol/Percolation-Rigidity-Questions">https://github.com/nitromannitol/Percolation-Rigidity-Questions</a></p>
+              <p class="ref-text"><strong>AI-generated proofs.</strong> <cite>Problems 1.4 to 1.7 on the supercritical percolation cluster.</cite> Checked in Lean. Repository version of 24 December 2026. <a href="https://github.com/nitromannitol/Percolation-Rigidity-Questions">https://github.com/nitromannitol/Percolation-Rigidity-Questions</a></p>
               <div class="copy-controls" hidden>
-                <button type="button" data-copy=".ref-text" aria-label="Copy citation for Problems 1.5 to 1.7 on the supercritical percolation cluster">Copy citation</button>
-                <button type="button" data-copy="pre" aria-label="Copy BibTeX for Problems 1.5 to 1.7 on the supercritical percolation cluster">Copy BibTeX</button>
+                <button type="button" data-copy=".ref-text" aria-label="Copy citation for Problems 1.4 to 1.7 on the supercritical percolation cluster">Copy citation</button>
+                <button type="button" data-copy="pre" aria-label="Copy BibTeX for Problems 1.4 to 1.7 on the supercritical percolation cluster">Copy BibTeX</button>
                 <span role="status"></span>
               </div>
               <details class="bib"><summary>View BibTeX</summary><pre>@misc{ai-percolation-rigidity,
   author       = {{AI-generated proofs}},
-  title        = {Problems 1.5 to 1.7 on the supercritical percolation cluster},
+  title        = {Problems 1.4 to 1.7 on the supercritical percolation cluster},
   howpublished = {\url{https://github.com/nitromannitol/Percolation-Rigidity-Questions}},
-  note         = {Checked in Lean. Repository version of 23 December 2026},
+  note         = {Checked in Lean. Repository version of 24 December 2026},
   year         = {2026}
 }</pre></details>
             </div>
