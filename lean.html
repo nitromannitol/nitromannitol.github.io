@@ -36,8 +36,51 @@
       </div>
       <ul class="lean-list" id="lean-list"></ul>
       <section>
+        <h2>Answers to open questions</h2>
+        <p>AI agents found and wrote these proofs, and Lean checks the theorems. No person has refereed the accompanying texts.</p>
+        <ul class="code-list">
+          <li><a href="https://github.com/nitromannitol/Percolation-Rigidity-Questions">Harmonic functions on the percolation cluster</a> — all four problems of my paper with William Cooperman and Paul Dario. Integer-valued harmonic functions of any growth are constant (1.4). The printed forms of 1.5 and 1.6 are false, and corrected forms are proved. The printed form of 1.7 is false in every dimension <i>d</i> ≥ 2.</li>
+          <li><a href="https://github.com/nitromannitol/Manhattan-Transience#return-probabilities-and-scaling-limit-the-ai-generated-text">The random Manhattan walk</a> — two questions of my paper with Yuval Peres. The averaged mean-square displacement is of order <i>t</i><sup>4/3</sup> and the averaged return probability is of order <i>t</i><sup>−4/3</sup>, with a joint scaling limit of the walk and its environment.</li>
+          <li><a href="https://github.com/nitromannitol/ARW-Critical/tree/main/lean/divisible-d4">The divisible sandpile in dimension four</a> — Problem 1.5 of my paper with Christoforos Panagiotis, for Gaussian masses: the scaling limit of the odometer at diffusive times</li>
+          <li><a href="https://github.com/nitromannitol/ARW-Critical/tree/main/lean/divisible-endpoint">The divisible sandpile at the third moment</a> — a question of my paper with Yuval Peres and Ecaterina Sava-Huss: on every infinite connected graph of bounded degree, i.i.d. masses with mean below one and a finite third moment of the positive part stabilize almost surely</li>
+          <li><a href="https://github.com/nitromannitol/laplacian-growth-lean#proposed-additions">Explosion at mean one</a> — a partial answer to another question of that paper: on infinite vertex-transitive graphs, nonconstant integrable i.i.d. masses of mean one do not stabilize</li>
+          <li><a href="https://github.com/nitromannitol/ARW-Critical/tree/main/lean/dimensional-reduction">Dimensional reduction in the abelian sandpile</a> — results on Problems 1.2 to 1.4 of my paper on dynamic dimensional reduction</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Activated random walk, sandpiles and rotor walk</h2>
+        <p>Each project is a folder of the shared repository <a href="https://github.com/nitromannitol/ARW-Critical/tree/main/lean">ARW-Critical</a>, with its exact statement, its own checks and a list of what is not covered. The proofs are AI-generated.</p>
+        <h3 style="font-size:1.02rem;margin-top:1.6em">Activated random walk</h3>
+        <ul class="code-list">
+          <li>The <a href="https://github.com/nitromannitol/ARW-Critical/tree/main/lean/arw-density">density conjecture</a> in every dimension, with <a href="https://github.com/nitromannitol/ARW-Critical/tree/main/lean/arw-thermodynamic">exponential concentration</a> of the density on cubes, and the <a href="https://github.com/nitromannitol/ARW-Critical/tree/main/lean/arw-hockey-stick">hockey stick</a>: after <i>tL<sup>d</sup></i> additions to an empty box of side <i>L</i>, the density tends to min(<i>t</i>, <i>ρ<sub>c</sub></i>)</li>
+          <li><a href="https://github.com/nitromannitol/ARW-Critical/tree/main/lean/arw-monotonicity">Monotonicity</a> of the stationary law in the domain, and its infinite-volume limit</li>
+          <li>Hyperuniformity: it holds <a href="https://github.com/nitromannitol/ARW-Critical/tree/main/lean/arw-hyperuniformity-d1">in dimension one</a> and <a href="https://github.com/nitromannitol/ARW-Critical/tree/main/lean/arw-hyperuniformity">fails in every dimension <i>d</i> ≥ 4</a>, which contradicts a conjecture of Levine and Silvestri there</li>
+          <li><a href="https://github.com/nitromannitol/ARW-Critical/tree/main/lean/arw-incompressibility">Incompressibility</a> for <i>d</i> ≥ 2: deviations of the density in a cube have probability exponentially small in the volume</li>
+          <li>The <a href="https://github.com/nitromannitol/ARW-Critical/tree/main/lean/arw-point-source">point source</a> for <i>d</i> ≥ 2: the visited set is close to a ball and the odometer has an explicit limit. The <a href="https://github.com/nitromannitol/ARW-Critical/tree/main/lean/arw-excursions">outer minus the inner radius</a> is at least of order log <i>r</i>.</li>
+          <li>Below the critical density, for <i>d</i> ≥ 2: <a href="https://github.com/nitromannitol/ARW-Critical/tree/main/lean/arw-spread">tail bounds</a> and a <a href="https://github.com/nitromannitol/ARW-Critical/tree/main/lean/arw-localization">central limit theorem</a> for the odometer</li>
+          <li>High dimensions: an expansion of the <a href="https://github.com/nitromannitol/ARW-Critical/tree/main/lean/critical-densities">critical density</a> in 1/(2<i>d</i>) to every order, and bounds on the <a href="https://github.com/nitromannitol/ARW-Critical/tree/main/lean/arw-threshold">survival threshold</a> of a single active particle, with a <a href="https://github.com/nitromannitol/ARW-Critical/tree/main/lean/arw-high-dimension">sharper upper bound</a></li>
+          <li>Long-range jumps: the <a href="https://github.com/nitromannitol/ARW-Critical/tree/main/lean/arw-longrange">survival threshold is below one</a></li>
+          <li>On an interval: the <a href="https://github.com/nitromannitol/ARW-Critical/tree/main/lean/arw-extremal-interval">extremal inputs</a> for sleep rates at least 1/2, and the <a href="https://github.com/nitromannitol/ARW-Critical/tree/main/lean/arw-interface">fluctuations of the driven odometer</a></li>
+        </ul>
+        <h3 style="font-size:1.02rem;margin-top:1.6em">Stochastic, abelian and divisible sandpiles</h3>
+        <ul class="code-list">
+          <li>The stochastic sandpile: <a href="https://github.com/nitromannitol/ARW-Critical/tree/main/lean/arw-thermodynamic">concentration of the density</a>, <a href="https://github.com/nitromannitol/ARW-Critical/tree/main/lean/critical-densities">the critical density</a> is at least 1/2 + (3/4 − log 2)/(36<i>d</i>), with an expansion in high dimensions, and <a href="https://github.com/nitromannitol/ARW-Critical/tree/main/lean/arw-paired-d1">number fluctuations on the line</a></li>
+          <li><a href="https://github.com/nitromannitol/ARW-Critical/tree/main/lean/directed-sandpile">Directed sandpiles</a> on a random background with at most 2<i>d</i> − 1 chips per site converge to the solution of a parabolic obstacle problem</li>
+          <li><a href="https://github.com/nitromannitol/ARW-Critical/tree/main/lean/odometer-growth">Growth of the odometer</a>: for bounded stationary ergodic heights it is either subquadratic or at least quadratic away from the boundary</li>
+          <li>A <a href="https://github.com/nitromannitol/ARW-Critical/tree/main/lean/periodic-sandpiles">periodic graph</a> on which the sandpile from one source converges to a Euclidean ball</li>
+          <li>The divisible sandpile of mass <i>m</i> &gt; 1 on the <a href="https://github.com/nitromannitol/ARW-Critical/tree/main/lean/cone-stabilizability">cone <i>y</i> ≥ <i>a</i>|<i>x</i>|</a> stabilizes exactly when <i>a</i> ≥ <i>m</i> + √(<i>m</i><sup>2</sup> − 1)</li>
+        </ul>
+        <h3 style="font-size:1.02rem;margin-top:1.6em">Rotor aggregation in the plane, all rotors initially north</h3>
+        <ul class="code-list">
+          <li>The occupied set is within a <a href="https://github.com/nitromannitol/ARW-Critical/tree/main/lean/aligned-rotor">constant distance of a disk</a></li>
+          <li>The directions of first entry form <a href="https://github.com/nitromannitol/ARW-Critical/tree/main/lean/rotor-sectors">four sectors</a>, with proportions 1/2, 1/8, 1/4 and 1/8</li>
+          <li>The <a href="https://github.com/nitromannitol/ARW-Critical/tree/main/lean/final-rotors">final rotors</a> are symmetric under a quarter turn, except at <i>o</i>(<i>n</i>) sites</li>
+        </ul>
+      </section>
+      <section>
         <h2>Other Lean projects</h2>
         <ul class="code-list">
+          <li><a href="https://github.com/nitromannitol/laplacian-growth-lean">Discrete Laplacian growth</a> — Lean proofs of all 436 results, definitions and exercises in eleven chapters of the draft textbook with Lionel Levine and Yuval Peres</li>
           <li><a href="https://github.com/nitromannitol/LPP-general-weights">The directed landscape for last-passage percolation with general weights</a> — Lean proofs of the main theorems of the AI-generated <a href="https://github.com/nitromannitol/KPZ-universality/blob/main/lpp-general/paper.pdf">text</a>, with no published result taken as a hypothesis: planar last-passage percolation converges to the directed landscape for every nonconstant bounded weight distribution, including Bernoulli, and for Gaussian and exponential weights with independent bounded perturbations, in every direction in which the shape function lies strictly below the essential supremum of the weights</li>
           <li><a href="https://github.com/nitromannitol/Lattice-Probability">Lattice probability library</a> — a reusable Lean 4 library for probability and analysis</li>
           <li><a href="https://github.com/nitromannitol/percolation-after-anthropic">The Kozma–Nitzan conjectures</a> — Lean proofs of the connection inequalities conjectured by Kozma and Nitzan, their extension to independent hyperedges, and θ(p<sub>c</sub>) = 0 for Bernoulli site percolation on ℤ<sup><i>d</i></sup>, <i>d</i> ≥ 3</li>
@@ -53,7 +96,7 @@
       </section>
     </main>
   </div>
-  <script src="publications.js?v=20261224d"></script>
+  <script src="publications.js?v=20261224e"></script>
   <script src="assets/site.js?v=20261129"></script>
 </body>
 </html>
