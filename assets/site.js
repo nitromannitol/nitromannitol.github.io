@@ -204,7 +204,8 @@
       const repo = linkOf(p, "Lean");
       const key = repo.replace("https://github.com/", "").replace(/\/tree\/.*$/, "").toLowerCase();
       const entry = PALOMAR[key];
-      return `<li><span>${a(repo, p.title, "t")}</span><span class="links">${entry ? `<span>${a("https://palomar-registry.org/entry?id=" + entry, "Palomar")}</span>` : ""}</span></li>`;
+      const note = (p.links.find(l => l.type === "Lean") || {}).note;
+      return `<li><span>${a(repo, p.title, "t")}${note ? `. ${note}` : ""}</span><span class="links">${entry ? `<span>${a("https://palomar-registry.org/entry?id=" + entry, "Palomar")}</span>` : ""}</span></li>`;
     }).join("");
   }
 }());
