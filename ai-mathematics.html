@@ -126,6 +126,7 @@
           <div><a class="topic" href="#percolation">Percolation</a><a href="#site-percolation">Kozma–Nitzan conjectures</a><a href="#quantum-bond-percolation">Quantum bond percolation</a><a href="#percolation-rigidity">Harmonic functions on the cluster</a></div>
           <div><a class="topic" href="#walks">Random walks</a><a href="#vertex-reinforced-walk">Vertex-reinforced walk</a><a href="#random-manhattan-walk">Random Manhattan walk</a></div>
           <div><a class="topic" href="#hamilton-jacobi">Hamilton–Jacobi equations</a><a href="#hamilton-jacobi-finite-range">Nonconvex homogenization</a><a href="#percolation-games">Percolation games</a></div>
+          <div><a class="topic" href="#mixing">Fluid mixing</a><a href="#planar-mixing">A lower bound for planar mixing</a></div>
           <div><a class="topic" href="#abelian-networks">Abelian networks</a><a href="#sandpile-cluster">Sandpile limit shape</a><a href="#activated-random-walk">Activated random walk</a></div>
           <div><a class="topic" href="#growth">Random growth</a><a href="#lpp-general-weights">Last-passage percolation with general weights</a><a href="#first-passage-percolation">Geodesics and the limit shape</a><a href="#kpz-universality">KPZ universality</a></div>
         </nav>
@@ -327,6 +328,34 @@
   title        = {Convergence and oscillation in percolation games},
   howpublished = {\url{https://github.com/nitromannitol/Nonconvex-HJ-Percolation-Games}},
   note         = {All numbered results checked in Lean, assuming six published theorems. Version of 18 December 2026},
+  year         = {2026}
+}</pre></details>
+            </div>
+            </details>
+        </article>
+      </section>
+      <section class="subject" aria-labelledby="mixing">
+        <div class="subject-head"><h2 id="mixing">Fluid mixing</h2><a class="return" href="#subjects">All subjects ↑</a></div>
+        <article class="aim" id="planar-mixing">
+          <p class="verification">Main theorem checked in Lean</p>
+          <h3>A square-root lower bound for planar mixing</h3>
+          <p class="prose">A smooth area-preserving flow moves the points of the flat two-dimensional torus for one unit of time. Its cost is the total variation of the velocity in space, integrated over time. The text proves that a flow that mixes the two halves of the torus at scale \(\varepsilon\) has cost at least a constant times \(\sqrt{\log(1/\varepsilon)}\), for all small \(\varepsilon\). Mixed means that every disk of radius \(\varepsilon\) contains at least a quarter of each half.</p>
+          <p class="prose">Bressan conjectured a lower bound of order \(\log(1/\varepsilon)\), and <a href="https://arxiv.org/abs/2612.03858">Superexponential mixing with shears and rotations</a> gives a counterexample. The proof here builds on <a href="https://arxiv.org/abs/2612.11075">Leccese</a>, whose bound in the plane is smaller by a factor \((\log\log\log(1/\varepsilon))^{1/4}\) but holds for a larger class of flows and also in higher dimensions. Another theorem in the same repository, also checked in Lean, gives flows with cost of order \((\log(1/\varepsilon))^{2/3}\), up to logarithmic factors. The optimal rate is open.</p>
+          <p class="prose">GPT-6.3 Astra agents wrote the text, which is dated 13&nbsp;December. Claude agents wrote the Lean proof of the theorem. No person has verified the proofs in the text.</p>
+          <p class="links aim-row"><span><a href="https://github.com/nitromannitol/Bressan-Mixing/blob/main/lean/SQUARE-ROOT.md">Lean formalization</a></span><span><a href="https://github.com/nitromannitol/Bressan-Mixing/blob/main/proofs/square-root-lower-bound.pdf">Text</a></span></p>
+          <details class="citations" id="cite-planar-mixing"><summary>Cite this work</summary>
+            <div class="reference">
+              <p class="ref-text"><strong>AI-generated text, unverified.</strong> <cite>A square-root lower bound for planar mixing.</cite> Produced with AI agents run by A. Bou-Rabee. Version of 13 December 2026. <a href="https://github.com/nitromannitol/Bressan-Mixing">https://github.com/nitromannitol/Bressan-Mixing</a></p>
+              <div class="copy-controls" hidden>
+                <button type="button" data-copy=".ref-text" aria-label="Copy citation for A square-root lower bound for planar mixing">Copy citation</button>
+                <button type="button" data-copy="pre" aria-label="Copy BibTeX for A square-root lower bound for planar mixing">Copy BibTeX</button>
+                <span role="status"></span>
+              </div>
+              <details class="bib"><summary>View BibTeX</summary><pre>@misc{ai-square-root-mixing,
+  author       = {{AI-generated text, unverified}},
+  title        = {A square-root lower bound for planar mixing},
+  howpublished = {\url{https://github.com/nitromannitol/Bressan-Mixing}},
+  note         = {Produced with AI agents run by A. Bou-Rabee. Version of 13 December 2026},
   year         = {2026}
 }</pre></details>
             </div>
