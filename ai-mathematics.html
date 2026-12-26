@@ -124,7 +124,7 @@
         <p class="prose cite-intro"><strong>How to cite.</strong> Cite the work as AI-generated. Do not list the people who ran the models as authors. <span class="cite-action">Open <strong>Cite</strong> under any entry to copy a reference or BibTeX.</span> <a href="#how-to-cite">See an example</a>.</p>
         <nav class="subjects" id="subjects" aria-label="Browse by subject">
           <div><a class="topic" href="#percolation">Percolation</a><a href="#site-percolation">Kozma–Nitzan conjectures</a><a href="#quantum-bond-percolation">Quantum bond percolation</a><a href="#percolation-rigidity">Harmonic functions on the cluster</a></div>
-          <div><a class="topic" href="#walks">Random walks</a><a href="#vertex-reinforced-walk">Vertex-reinforced walk</a><a href="#random-conductor-high-contrast">Random conductor at high contrast</a><a href="#random-manhattan-walk">Random Manhattan walk</a></div>
+          <div><a class="topic" href="#walks">Random walks</a><a href="#vertex-reinforced-walk">Vertex-reinforced walk</a><a href="#random-conductor-high-contrast">Optimal sample size at high contrast</a><a href="#random-manhattan-walk">Random Manhattan walk</a></div>
           <div><a class="topic" href="#hamilton-jacobi">Hamilton–Jacobi equations</a><a href="#hamilton-jacobi-finite-range">Nonconvex homogenization</a><a href="#percolation-games">Percolation games</a></div>
           <div><a class="topic" href="#mixing">Fluid mixing</a><a href="#planar-mixing">A lower bound for planar mixing</a></div>
           <div><a class="topic" href="#abelian-networks">Abelian networks</a><a href="#sandpile-cluster">Sandpile limit shape</a><a href="#activated-random-walk">Activated random walk</a></div>
@@ -259,11 +259,12 @@
         </article>
         <article class="aim" id="random-conductor-high-contrast">
           <p class="verification">All four main theorems checked in Lean</p>
-          <h3>The sample size of a random conductor at high contrast</h3>
-          <p class="prose">A random conductor on \(\mathbb R^d\) behaves on large cubes almost like a constant matrix. How large must the cube be when the contrast \(\Pi\) of the conductor is high? Let \(\Theta_L\) be the contrast that is left on the cube of side \(L\), so that \(\Theta_L=1\) means none. For \(d\ge 4\), \(\Theta_L-1\le C\,\Pi/L\). For \(d=3\) the same holds with \(\Pi^{1+\varepsilon}\) in place of \(\Pi\), for every \(\varepsilon&gt;0\), and for \(d=2\) with some power of \(\Pi\). In every dimension \(d\ge 2\) and for every \(\Pi\ge 3\) there is a conductor with \(\Theta_L-1\ge \Pi/(128L)\), so a side of order \(\Pi\) is needed in general.</p>
-          <p class="prose">The law of the conductor is invariant under integer translations and has a finite range of dependence, and the conductor satisfies a coarse ellipticity condition on large scales. It need not be symmetric or uniformly elliptic.</p>
-          <p class="prose">The mathematics is by Scott Armstrong, Ahmed Bou-Rabee, Tuomo Kuusi and Amélie Loher. AI agents wrote the Lean statements and proofs, and no person has checked them yet.</p>
-          <p class="links aim-row"><span><a href="https://github.com/nitromannitol/High-Contrast-Homogenization-Lean">Lean formalization</a></span></p>
+          <h3>Optimal sample size for high-contrast homogenization in dimensions four and higher</h3>
+          <p class="prose">Some parts of a conductor may carry electricity much more easily than others. How large a sample do we need for voltage and current experiments to give nearly the same conductivity? In dimensions four and higher, doubling the contrast doubles the side length needed in the worst case, up to a constant. Even a periodic stack of layers can require a sample this large.</p>
+          <p class="prose">Write \(\Pi\) for the reference contrast and \(\Theta_L\) for the contrast of the mean variational matrix on a cube of side \(L\). The experiments agree when \(\Theta_L=1\). For every positive odd integer \(L\), in dimension \(d\ge 4\) we prove \(\Theta_L-1\le C\Pi/L\). For every \(\Pi\ge 3\) a single layered example gives \(\Theta_L-1\ge \Pi/(128L)\) for all such \(L\). In dimension three the upper bound holds with \(\Pi^{1+\varepsilon}\) for every \(\varepsilon&gt;0\), and in the plane with a fixed power of \(\Pi\).</p>
+          <p class="prose">We assume stationarity under integer translations, unit range of dependence and coarse ellipticity. The conductivity need not be symmetric or uniformly elliptic.</p>
+          <p class="prose">Development is by Scott Armstrong, Ahmed Bou-Rabee, Tuomo Kuusi and Amélie Loher. AI agents wrote the Lean statements and proofs. No person has checked the statements yet.</p>
+          <p class="links aim-row"><span><a href="https://github.com/nitromannitol/High-Contrast-Homogenization-Lean">Lean formalization</a></span><span><a href="https://github.com/nitromannitol/High-Contrast-Homogenization-Lean/blob/main/papers/HighContrast.pdf">Paper</a></span></p>
           <details class="citations" id="cite-random-conductor-high-contrast"><summary>Cite this work</summary>
             <p class="cite-note">For the Lean code, use the <a href="https://github.com/nitromannitol/High-Contrast-Homogenization-Lean/blob/main/CITATION.cff">software citation</a>.</p>
             </details>
