@@ -125,6 +125,7 @@
         <nav class="subjects" id="subjects" aria-label="Browse by subject">
           <div><a class="topic" href="#percolation">Percolation</a><a href="#site-percolation">Kozma–Nitzan conjectures</a><a href="#quantum-bond-percolation">Quantum bond percolation</a><a href="#percolation-rigidity">Harmonic functions on the cluster</a></div>
           <div><a class="topic" href="#walks">Random walks</a><a href="#vertex-reinforced-walk">Vertex-reinforced walk</a><a href="#random-conductor-high-contrast">Optimal sample size at high contrast</a><a href="#random-manhattan-walk">Random Manhattan walk</a></div>
+          <div><a class="topic" href="#quantum-dynamics">Quantum dynamics</a><a href="#quantum-diffusion">Diffusion in Wegner’s orbital model</a></div>
           <div><a class="topic" href="#hamilton-jacobi">Hamilton–Jacobi equations</a><a href="#hamilton-jacobi-finite-range">Nonconvex homogenization</a><a href="#percolation-games">Percolation games</a></div>
           <div><a class="topic" href="#mixing">Fluid mixing</a><a href="#planar-mixing">A lower bound for planar mixing</a></div>
           <div><a class="topic" href="#abelian-networks">Abelian networks</a><a href="#sandpile-cluster">Sandpile limit shape</a><a href="#activated-random-walk">Activated random walk</a></div>
@@ -293,6 +294,35 @@
 }</pre></details>
             </div>
             </details>
+        </article>
+      </section>
+      <section class="subject" aria-labelledby="quantum-dynamics">
+        <div class="subject-head"><h2 id="quantum-dynamics">Quantum dynamics</h2><a class="return" href="#subjects">All subjects ↑</a></div>
+        <article class="aim" id="quantum-diffusion">
+          <p class="verification">Theorems 1–3 formalized in Lean</p>
+          <h3>Quantum diffusion in Wegner’s orbital model</h3>
+          <p class="prose">A quantum particle moves on \(\mathbb Z^3\) with \(M\) orbitals at each site. The Gaussian couplings within each site and between neighboring sites are sampled once and kept fixed. When the particle returns to a site, it encounters exactly the same couplings. Does it still diffuse?</p>
+          <p class="prose">Fix a compact interval \(I\subset(-2,2)\). For sufficiently large but fixed \(M\), the answer is yes. Almost surely, the spectrum in \(I\) is purely absolutely continuous with infinite multiplicity, and for every initial state with energies in \(I\), the position at time \(t\) divided by \(\sqrt{|t|}\) converges in law as \(|t|\to\infty\) to a mixture of centered Gaussians. Each energy has its own deterministic diffusion constant, and the state’s energy distribution gives the weights in the mixture. The state can even be chosen after seeing the couplings.</p>
+          <p class="prose">AI agents developed the detailed proof and wrote the paper and the Lean formalization. Scott Armstrong, Tuomo Kuusi and I are the authors of the repository. The paper has not been refereed by human mathematicians.</p>
+          <p class="links aim-row"><span><a href="https://github.com/scottnarmstrong/quantum-diffusion/blob/main/paper/quantum-diffusion.pdf">Paper</a></span><span><a href="https://github.com/scottnarmstrong/quantum-diffusion#the-proof-step-by-step">Proof guide</a></span><span><a href="https://github.com/scottnarmstrong/quantum-diffusion/tree/main/lean">Lean formalization</a></span><span><a href="https://github.com/scottnarmstrong/quantum-diffusion">Repository</a></span></p>
+          <details class="citations" id="cite-quantum-diffusion"><summary>Cite this work</summary>
+            <div class="reference">
+              <p class="ref-text"><strong>AI-generated text.</strong> <cite>Quantum diffusion in Wegner’s orbital model.</cite> Theorems 1–3 formalized in Lean. Version of 26 December 2026. <a href="https://github.com/scottnarmstrong/quantum-diffusion">https://github.com/scottnarmstrong/quantum-diffusion</a></p>
+              <div class="copy-controls" hidden>
+                <button type="button" data-copy=".ref-text" aria-label="Copy citation for Quantum diffusion in Wegner’s orbital model">Copy citation</button>
+                <button type="button" data-copy="pre" aria-label="Copy BibTeX for Quantum diffusion in Wegner’s orbital model">Copy BibTeX</button>
+                <span role="status"></span>
+              </div>
+              <details class="bib"><summary>View BibTeX</summary><pre>@misc{quantum-diffusion-ai,
+  author       = {{AI-generated text}},
+  title        = {Quantum diffusion in {Wegner}'s orbital model},
+  howpublished = {\url{https://github.com/scottnarmstrong/quantum-diffusion}},
+  note         = {Theorems 1--3 formalized in Lean. Version of 26 December 2026},
+  year         = {2026}
+}</pre></details>
+            </div>
+            <p class="cite-note">For the Lean code, use the <a href="https://github.com/scottnarmstrong/quantum-diffusion/blob/main/CITATION.cff">software citation</a>.</p>
+          </details>
         </article>
       </section>
       <section class="subject" aria-labelledby="hamilton-jacobi">
