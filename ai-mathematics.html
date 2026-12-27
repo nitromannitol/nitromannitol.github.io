@@ -119,8 +119,9 @@
       <div class="opening">
         <h1 class="title">AI-generated mathematics</h1>
         <p class="prose">I’m sharing these results because I find the mathematics interesting. There is more here than I can digest right now, but in time I hope to work through each argument and write it up in my own words. If you would like to join me in this, please feel free to send me an email.</p>
-        <p class="prose">I chose the problems I put to the AI models and sometimes suggested an approach. The models wrote the proofs. My own contribution to the mathematical ideas varied but was overall minimal.</p>
+        <p class="prose">I chose the problems I put to the AI models and sometimes suggested an approach. My own contribution to the mathematical ideas varied but was overall minimal.</p>
         <p class="prose">I make no claim to authorship or priority.</p>
+        <p class="prose"><strong>What Lean checks.</strong> AI models wrote the proofs and the Lean code. Each entry says which results Lean checks. Lean verifies that the conclusions follow from the formal assumptions. It still takes a human reader to judge whether the statements match the intended mathematics and whether the written arguments are correct.</p>
         <p class="prose cite-intro"><strong>How to cite.</strong> Cite the work as AI-generated. Do not list the people who ran the models as authors. <span class="cite-action">Open <strong>Cite</strong> under any entry to copy a reference or BibTeX.</span> <a href="#how-to-cite">See an example</a>.</p>
         <nav class="subjects" id="subjects" aria-label="Browse by subject">
           <div><a class="topic" href="#percolation">Percolation</a><a href="#site-percolation">Kozma–Nitzan conjectures</a><a href="#quantum-bond-percolation">Quantum bond percolation</a><a href="#percolation-rigidity">Harmonic functions on the cluster</a></div>
@@ -135,10 +136,10 @@
       <section class="subject" aria-labelledby="percolation">
         <div class="subject-head"><h2 id="percolation">Percolation</h2><a class="return" href="#subjects">All subjects ↑</a></div>
         <article class="aim" id="site-percolation">
-          <p class="verification">Lean checked</p>
+          <p class="verification">Site percolation and the Kozma–Nitzan results formalized in Lean</p>
           <h3>The Kozma&ndash;Nitzan conjectures and \(\theta(p_c) = 0\) for site percolation</h3>
           <p class="prose">Justin Leder directed Anthropic’s Claude to prove Conjecture&nbsp;3 of Kozma and Nitzan in Lean. By a result of Kozma and Nitzan, it follows that critical Bernoulli bond percolation on \(\mathbb Z^d\) has no infinite cluster for \(d\ge 2\).</p>
-          <p class="prose">Building on that work, I asked ChatGPT&nbsp;5.6 to prove the corresponding result for site percolation in dimensions \(d\ge 3\). It also proved Kozma and Nitzan’s Conjectures&nbsp;1, 2, 4 and&nbsp;6 and answered Questions&nbsp;5, 7 and&nbsp;9, in each case in a form at least as strong as originally stated.</p>
+          <p class="prose">Building on that work, I asked ChatGPT&nbsp;5.6 to prove that critical site percolation also has no infinite cluster in dimensions \(d\ge 3\). The model also proved Kozma and Nitzan’s Conjectures&nbsp;1, 2, 4 and&nbsp;6 and answered Questions&nbsp;5, 7 and&nbsp;9, in each case in a form at least as strong as originally stated.</p>
           <p class="prose">Claude Fable&nbsp;5.1 formalized these additional Kozma&ndash;Nitzan results. ChatGPT&nbsp;5.6, Claude Opus&nbsp;5 and GLM&nbsp;5.3 formalized the site percolation proof. The Lean proofs use only Mathlib.</p>
           <p class="links aim-row"><span><a href="https://github.com/nitromannitol/percolation-after-anthropic">Lean formalization</a></span><span><a href="https://nitromannitol.github.io/kn1-verification-b80e9/">Proofs of the Kozma&ndash;Nitzan conjectures</a></span><span><a href="https://nitromannitol.github.io/site-percolation-7d3f2/">Extension to site percolation</a></span><span><a href="manuscripts/theta-pc-lecture-notes.pdf">Lecture notes</a></span><span><a href="https://github.com/anthropics/formal-math">Anthropic's Lean proof</a></span></p>
           <details class="citations" id="cite-site-percolation"><summary>Cite these proofs</summary>
@@ -177,10 +178,10 @@
             </details>
         </article>
         <article class="aim" id="quantum-bond-percolation">
-          <p class="verification">All numbered results checked in Lean</p>
+          <p class="verification">All numbered results formalized in Lean</p>
           <h3>Band-edge localization for quantum bond percolation</h3>
           <p class="prose">Keep each bond of \(\mathbb Z^d\) independently with probability \(p\in(0,1)\), and let a quantum particle hop between neighboring sites only along the kept bonds. In every dimension \(d\ge2\), the paper proves that the states in an interval at the bottom of the spectrum have an orthonormal basis of exponentially decaying eigenfunctions, on the whole lattice and on every cluster. In this interval the amplitude for travel from a given site decays exponentially with distance, uniformly in time. Above the percolation threshold, the eigenfunctions on the infinite cluster also decay exponentially in graph distance.</p>
-          <p class="prose">Lingfu Zhang and I discussed the problem. I asked GPT-6.3 Astra to prove or disprove localization near the bottom of the spectrum on the square lattice, and later to treat higher dimensions. My mathematical input was minimal. GPT-6.3 Astra developed the proofs and revised them with GPT-6.2 Sol. Every numbered result is formalized in Lean, taking as hypotheses the spectral theorem and two published results on percolation.</p>
+          <p class="prose">Lingfu Zhang and I discussed the problem. I asked GPT-6.3 Astra to prove or disprove localization near the bottom of the spectrum on the square lattice, and later to treat higher dimensions. My mathematical input was minimal. GPT-6.3 Astra developed the proofs and revised them with GPT-6.2 Sol. The Lean proofs assume the spectral theorem for bounded self-adjoint operators. The result on the infinite cluster also uses two published percolation theorems as hypotheses.</p>
           <p class="links aim-row"><span><a href="https://github.com/nitromannitol/Quantum-Bond-Percolation">Lean formalization</a></span><span><a href="https://github.com/nitromannitol/Quantum-Bond-Percolation/blob/main/paper/band-edge-localization.pdf">Paper</a></span></p>
           <details class="citations" id="cite-quantum-bond-percolation"><summary>Cite this work</summary>
             <div class="reference">
@@ -201,13 +202,13 @@
             </details>
         </article>
         <article class="aim" id="percolation-rigidity">
-          <p class="verification">Checked in Lean</p>
+          <p class="verification">Answers to all four problems formalized in Lean</p>
           <h3>Four problems on harmonic functions on the percolation cluster</h3>
           <p class="prose">William Cooperman, Paul Dario and I posed Problems&nbsp;1.4 to&nbsp;1.7 in <a href="https://arxiv.org/abs/2303.04736">our paper on harmonic functions on the supercritical percolation cluster</a>. Let \(d\ge 2\) and \(p_c(d)&lt;p&lt;1\), and let \(\mathcal C_\infty\) be the infinite cluster of Bernoulli bond percolation on \(\mathbb Z^d\). The answers hold almost surely.</p>
-          <p class="prose"><strong>Problem 1.4.</strong> The printed statement is true in every dimension \(d\ge 2\): every integer-valued harmonic function on \(\mathcal C_\infty\) is constant, with no assumption on its growth.</p>
-          <p class="prose"><strong>Problem 1.5.</strong> The printed statement is false for \(d\ge 3\). If \(-\Delta u=f\) with \(f\) integer-valued and finitely supported, and \(u(x)=o(|x|^{1-d})\), then \(u\) has finite support. This rate is sharp.</p>
-          <p class="prose"><strong>Problem 1.6.</strong> The printed statement is false for \(d\ge 3\), because the cluster has dead ends. Call an edge forced if there is a finite set \(K\) of sites containing both of its ends such that every function harmonic on \(K\) has zero gradient on the edge. If \(u\) is harmonic outside a finite set and tends to zero at infinity, and the edges that are not forced and on which \(\nabla u=0\) have positive upper density, then \(u\) has finite support.</p>
-          <p class="prose"><strong>Problem 1.7.</strong> The printed statement is false in every dimension \(d\ge 2\): there is a nonconstant harmonic function on \(\mathcal C_\infty\) that is bounded on a set of sites of positive density. In the plane there is one that equals 0 on a set of positive density and 1 on another.</p>
+          <p class="prose"><strong>Problem 1.4.</strong> In every dimension \(d\ge 2\), every integer-valued harmonic function on \(\mathcal C_\infty\) is constant, with no assumption on its growth.</p>
+          <p class="prose"><strong>Problem 1.5.</strong> In dimensions \(d\ge 3\), the condition \(u(x)=o(1/|x|)\) is too weak. If \(-\Delta u=f\) with \(f\) integer-valued and finitely supported, and \(u(x)=o(|x|^{1-d})\), then \(u\) has finite support. This rate is sharp.</p>
+          <p class="prose"><strong>Problem 1.6.</strong> In dimensions \(d\ge 3\), dead ends give counterexamples. Call an edge forced if there is a finite set \(K\) of sites containing both of its ends such that every function harmonic on \(K\) has zero gradient on the edge. If \(u\) is harmonic outside a finite set and tends to zero at infinity, and the edges that are not forced and on which \(\nabla u=0\) have positive upper density, then \(u\) has finite support.</p>
+          <p class="prose"><strong>Problem 1.7.</strong> In every dimension \(d\ge 2\), there is a nonconstant harmonic function on \(\mathcal C_\infty\) that is bounded on a set of sites of positive density. In the plane there is one that equals 0 on a set of positive density and 1 on another.</p>
           <p class="prose">GPT-6.2 Astra found the proofs for Problems&nbsp;1.5 and&nbsp;1.6 and for Problem&nbsp;1.7 in the plane, and GPT-6.3 Astra found the one for Problem&nbsp;1.7 in every dimension. The proof for Problem&nbsp;1.4 is also AI-generated. Claude models wrote the new Lean code, which also uses files from earlier public libraries listed in the repository.</p>
           <p class="links aim-row"><span><a href="https://github.com/nitromannitol/Percolation-Rigidity-Questions">Lean formalization</a></span><span><a href="https://github.com/nitromannitol/Percolation-Rigidity-Questions/blob/main/paper/integer-rigidity.pdf">Text on 1.4</a></span><span><a href="https://github.com/nitromannitol/Percolation-Rigidity-Questions/blob/main/paper/rapid-decay.pdf">Text on 1.5 and 1.6</a></span><span><a href="https://github.com/nitromannitol/Percolation-Rigidity-Questions/blob/main/paper/zero-sets.pdf">Text on 1.7 in the plane</a></span><span><a href="https://github.com/nitromannitol/Percolation-Rigidity-Questions/blob/main/paper/small-values.pdf">Text on 1.7 in every dimension</a></span><span><a href="https://arxiv.org/abs/2303.04736">Paper with the problems</a></span></p>
           <details class="citations" id="cite-percolation-rigidity"><summary>Cite this work</summary>
@@ -233,11 +234,11 @@
       <section class="subject" aria-labelledby="walks">
         <div class="subject-head"><h2 id="walks">Random walks</h2><a class="return" href="#subjects">All subjects ↑</a></div>
         <article class="aim" id="vertex-reinforced-walk">
-          <p class="verification">All 20 results checked in Lean</p>
+          <p class="verification">All 20 numbered results formalized in Lean</p>
           <h3>Quantitative homogenization of the vertex-reinforced walk</h3>
           <p class="prose">A vertex-reinforced walk is more likely to jump to a neighbor where it has already spent more time. On \(\mathbb Z^d\), \(d\ge 3\), throughout the transient phase, the sequence of vertices visited by the walk converges under diffusive rescaling to Brownian motion. The paper also gives a polynomial rate of homogenization for the associated random conductances.</p>
           <p class="prose">This work began when I asked GPT-6 Astra to find a new proof and a stronger version of a theorem of Disertori, Spencer and Zirnbauer on the supersymmetric hyperbolic sigma model. I suggested starting from a random walk with drift and revealing the drift one scale at a time.</p>
-          <p class="prose">AI agents, primarily Claude, wrote the paper. Claude Opus&nbsp;5 and&nbsp;5.5, Claude Sonnet&nbsp;5 and&nbsp;5.5, and DeepSeek&nbsp;v4.1 Flash wrote the Lean proofs of all 20 numbered results. Appendix&nbsp;A treats general random conductances and has a separate Lean formalization as well.</p>
+          <p class="prose">AI agents, primarily Claude, wrote the paper. Claude Opus&nbsp;5 and&nbsp;5.5, Claude Sonnet&nbsp;5 and&nbsp;5.5, and DeepSeek&nbsp;v4.1 Flash wrote the Lean proofs. Appendix&nbsp;A treats general random conductances and has a separate Lean formalization as well.</p>
           <p class="links aim-row"><span><a href="https://github.com/nitromannitol/Vertex-Reinforced-Walk-Homogenization">Lean formalization</a></span><span><a href="https://github.com/nitromannitol/Vertex-Reinforced-Walk-Homogenization/blob/main/paper/vrjp.pdf">Paper</a></span><span><a href="https://github.com/nitromannitol/Lattice-High-Contrast-Homogenization">Appendix A in Lean</a></span></p>
           <details class="citations" id="cite-vertex-reinforced-walk"><summary>Cite this work</summary>
             <div class="reference">
@@ -259,23 +260,23 @@
             </details>
         </article>
         <article class="aim" id="random-conductor-high-contrast">
-          <p class="verification">All four main theorems checked in Lean</p>
+          <p class="verification">All four main theorems formalized in Lean</p>
           <h3>Optimal sample size for high-contrast homogenization in dimensions four and higher</h3>
-          <p class="prose">Some parts of a conductor may carry electricity much more easily than others. How large a sample do we need for voltage and current experiments to give nearly the same conductivity? In dimensions four and higher, doubling the contrast doubles the side length needed in the worst case, up to a constant. Even a periodic stack of layers can require a sample this large.</p>
-          <p class="prose">Write \(\Pi\) for the reference contrast and \(\Theta_L\) for the contrast of the mean variational matrix on a cube of side \(L\). The experiments agree when \(\Theta_L=1\). For every positive odd integer \(L\), in dimension \(d\ge 4\) we prove \(\Theta_L-1\le C\Pi/L\). For every \(\Pi\ge 3\) a single layered example gives \(\Theta_L-1\ge \Pi/(128L)\) for all such \(L\). In dimension three the upper bound holds with \(\Pi^{1+\varepsilon}\) for every \(\varepsilon&gt;0\), and in the plane with a fixed power of \(\Pi\).</p>
+          <p class="prose">Some parts of a conductor may carry electricity much more easily than others. How large a sample do we need for voltage and current experiments to give nearly the same conductivity? In dimensions four and higher, the worst-case side length grows linearly with the contrast at any fixed accuracy. Even a periodic stack of layers can require a sample this large.</p>
+          <p class="prose">Write \(\Pi\) for the reference contrast and \(\Theta_L\) for the contrast of the mean variational matrix on a cube of side \(L\). The experiments agree when \(\Theta_L=1\). In dimension \(d\ge 4\), every positive odd integer \(L\) satisfies \(\Theta_L-1\le C\Pi/L\). For every \(\Pi\ge 3\) a single layered example gives \(\Theta_L-1\ge \Pi/(128L)\) for all such \(L\). In dimension three the upper bound holds with \(\Pi^{1+\varepsilon}\) for every \(\varepsilon&gt;0\), and in the plane with a fixed power of \(\Pi\).</p>
           <p class="prose">We assume stationarity under integer translations, unit range of dependence and coarse ellipticity. The conductivity need not be symmetric or uniformly elliptic.</p>
-          <p class="prose">Development is by Scott Armstrong, Ahmed Bou-Rabee, Tuomo Kuusi and Amélie Loher. AI agents wrote the Lean statements and proofs. No person has checked the statements yet.</p>
+          <p class="prose">Development is by Scott Armstrong, Ahmed Bou-Rabee, Tuomo Kuusi and Amélie Loher.</p>
           <p class="links aim-row"><span><a href="https://github.com/nitromannitol/High-Contrast-Homogenization-Lean">Lean formalization</a></span><span><a href="https://github.com/nitromannitol/High-Contrast-Homogenization-Lean/blob/main/papers/HighContrast.pdf">Paper</a></span></p>
           <details class="citations" id="cite-random-conductor-high-contrast"><summary>Cite this work</summary>
             <p class="cite-note">For the Lean code, use the <a href="https://github.com/nitromannitol/High-Contrast-Homogenization-Lean/blob/main/CITATION.cff">software citation</a>.</p>
             </details>
         </article>
         <article class="aim" id="random-manhattan-walk">
-          <p class="verification">Main theorems checked in Lean</p>
-          <h3>Return probabilities and scaling limit for the random Manhattan walk</h3>
-          <p class="prose">Orient each row and each column of \(\mathbb Z^2\) independently by a fair sign. From each site the walk steps one unit along its row or along its column, with equal probability, in the direction of that line. Let \(p_t(0,0)\) be the probability that the walk is back at the origin at time \(t\). For almost every orientation, \(\log p_t(0,0)/\log t\to-4/3\) along the times at which a return is possible. Averaged over the orientations, the return probability at these times is of order \(t^{-4/3}\) and the mean-square displacement is of order \(t^{4/3}\). The transition probabilities and the paths have a joint scaling limit, a Markov process in an environment given by two independent Brownian motions.</p>
-          <p class="prose">This answers two questions from <a href="https://arxiv.org/abs/2609.07621">my paper with Yuval Peres</a>, where we proved that the walk is transient: on the order of the mean-square displacement, and on the decay rate of the return probability.</p>
-          <p class="prose">Development is by Ahmed Bou-Rabee, Yuval Peres and Linzhi Yang. AI models wrote the paper and the Lean proofs. The paper describes how it was produced at the end of the introduction. No person has verified the proofs.</p>
+          <p class="verification">All main results in Section 1 formalized in Lean</p>
+          <h3>Return probabilities and scaling limit of the random Manhattan walk</h3>
+          <p class="prose">Orient each row and each column of \(\mathbb Z^2\) independently by a fair sign. From each site the walk steps one unit along its row or along its column, with equal probability, in the direction of that line. Let \(p_t(0,0)\) be the probability that the walk is back at the origin at time \(t\). For almost every orientation, \(\log p_t(0,0)/\log t\to-4/3\) as \(t\to\infty\) through even integers. Averaged over the orientations, the return probability at these times is of order \(t^{-4/3}\) and the mean-square displacement is of order \(t^{4/3}\). The rescaled walk converges to a continuous process. Given two independent Brownian paths, the limit is Markov with a transition density determined by those paths.</p>
+          <p class="prose">In <a href="https://arxiv.org/abs/2609.07621">our earlier paper</a>, Yuval Peres and I proved transience. We asked how fast the return probability decays and how fast the mean-square displacement grows.</p>
+          <p class="prose">Development is by Ahmed Bou-Rabee, Yuval Peres and Linzhi Yang.</p>
           <p class="links aim-row"><span><a href="https://github.com/nitromannitol/Manhattan-Transience">Lean formalization</a></span><span><a href="https://github.com/nitromannitol/Random-Manhattan-Walk/blob/main/random-manhattan-walk.pdf">Paper</a></span><span><a href="https://github.com/nitromannitol/Random-Manhattan-Walk">Repository</a></span></p>
           <details class="citations" id="cite-random-manhattan-walk"><summary>Cite this work</summary>
             <div class="reference">
@@ -299,11 +300,11 @@
       <section class="subject" aria-labelledby="quantum-dynamics">
         <div class="subject-head"><h2 id="quantum-dynamics">Quantum dynamics</h2><a class="return" href="#subjects">All subjects ↑</a></div>
         <article class="aim" id="quantum-diffusion">
-          <p class="verification">Theorems 1–3 formalized in Lean</p>
+          <p class="verification">All numbered results formalized in Lean</p>
           <h3>Quantum diffusion in Wegner’s orbital model</h3>
           <p class="prose">A quantum particle moves on \(\mathbb Z^3\) with \(M\) orbitals at each site. The Gaussian couplings within each site and between neighboring sites are sampled once and kept fixed. When the particle returns to a site, it encounters exactly the same couplings. Does it still diffuse?</p>
           <p class="prose">Fix a compact interval \(I\subset(-2,2)\). For sufficiently large but fixed \(M\), the answer is yes. Almost surely, the spectrum in \(I\) is purely absolutely continuous with infinite multiplicity, and for every initial state with energies in \(I\), the position at time \(t\) divided by \(\sqrt{|t|}\) converges in law as \(|t|\to\infty\) to a mixture of centered Gaussians. Each energy has its own deterministic diffusion constant, and the state’s energy distribution gives the weights in the mixture. The state can even be chosen after seeing the couplings.</p>
-          <p class="prose">AI agents developed the detailed proof and wrote the paper and the Lean formalization. Scott Armstrong, Tuomo Kuusi and I are the authors of the repository. The paper has not been refereed by human mathematicians.</p>
+          <p class="prose">Development is by Scott Armstrong, Tuomo Kuusi and Ahmed Bou-Rabee. The <a href="https://github.com/scottnarmstrong/quantum-diffusion/blob/main/lean/docs/correspondence.md">guide to the formalization</a> links each theorem, proposition, lemma and corollary to its Lean proof.</p>
           <p class="links aim-row"><span><a href="https://github.com/scottnarmstrong/quantum-diffusion/blob/main/paper/quantum-diffusion.pdf">Paper</a></span><span><a href="https://github.com/scottnarmstrong/quantum-diffusion#the-proof-step-by-step">Proof guide</a></span><span><a href="https://github.com/scottnarmstrong/quantum-diffusion/tree/main/lean">Lean formalization</a></span><span><a href="https://github.com/scottnarmstrong/quantum-diffusion">Repository</a></span></p>
           <details class="citations" id="cite-quantum-diffusion"><summary>Cite this work</summary>
             <div class="reference">
@@ -328,10 +329,10 @@
       <section class="subject" aria-labelledby="hamilton-jacobi">
         <div class="subject-head"><h2 id="hamilton-jacobi">Hamilton–Jacobi equations</h2><a class="return" href="#subjects">All subjects ↑</a></div>
         <article class="aim" id="hamilton-jacobi-finite-range">
-          <p class="verification">All numbered results checked in Lean</p>
+          <p class="verification">All numbered results formalized in Lean</p>
           <h3>Homogenization of nonconvex <span style="white-space: nowrap">Hamilton–Jacobi</span> equations under finite-range dependence</h3>
-          <p class="prose">Consider the equation \(u_t+H(Du,x/\varepsilon)=0\) with a stationary random Hamiltonian \(H\). As \(\varepsilon\to0\), do the solutions converge to those of a deterministic equation? Ziliotto (2017) showed that they need not, even for coercive Hamiltonians in the plane. The paper proves almost sure convergence in every dimension \(d\ge2\) for uniformly coercive Hamiltonians with a finite range of dependence, without assuming convexity in the momentum. It also constructs, in every dimension, a smooth bounded Hamiltonian with a finite range of dependence for which convergence fails.</p>
-          <p class="prose">Bill Cooperman and I asked whether a finite range of dependence suffices for homogenization without convexity. I directed the AI work with minimal mathematical input. AI agents wrote the proofs, and GPT-6.3 Astra and GPT-6.2 Sol revised and checked them. Claude and GPT agents formalized every numbered result in Lean, taking six published theorems as hypotheses.</p>
+          <p class="prose">Consider the equation \(u_t+H(Du,x/\varepsilon)=0\) with a stationary random Hamiltonian \(H\). As \(\varepsilon\to0\), do the solutions converge to those of a deterministic equation? Ziliotto (2017) showed that they need not, even for coercive Hamiltonians in the plane. The paper proves almost sure convergence in every dimension \(d\ge2\) under uniform coercivity and a finite range of dependence. On bounded momentum sets, \(H\) must be Lipschitz in momentum and uniformly continuous in space. No convexity is required. It also constructs, in every dimension, a smooth bounded Hamiltonian with a finite range of dependence for which convergence fails.</p>
+          <p class="prose">Bill Cooperman and I asked whether a finite range of dependence suffices for homogenization without convexity. I directed the AI work with minimal mathematical input. AI agents wrote the proofs, and GPT-6.3 Astra and GPT-6.2 Sol revised and checked them. The Lean proofs use six published theorems as explicit hypotheses.</p>
           <p class="links aim-row"><span><a href="https://github.com/nitromannitol/Nonconvex-HJ-Percolation-Games">Lean formalization</a></span><span><a href="https://github.com/nitromannitol/Nonconvex-HJ-Percolation-Games/blob/main/paper/finite-range.pdf">Paper</a></span></p>
           <details class="citations" id="cite-hamilton-jacobi-finite-range"><summary>Cite this work</summary>
             <div class="reference">
@@ -352,10 +353,10 @@
             </details>
         </article>
         <article class="aim" id="percolation-games">
-          <p class="verification">All numbered results checked in Lean</p>
+          <p class="verification">All numbered results formalized in Lean</p>
           <h3>Convergence and oscillation in percolation games</h3>
-          <p class="prose">Two players move a token on a lattice. At each turn one pays the other an amount that depends on the site and on their choices, and both know the random payoffs. Garnier and Ziliotto (2023) asked whether the average value converges when the token can revisit sites. For bounded stationary payoffs with a finite range of dependence, the paper proves that the average and discounted values converge almost surely to the same deterministic limit if one player can force visits throughout the lattice in expected time at most proportional to distance. This gives convergence in their planar Bernoulli game. In every dimension \(d\ge2\), both values can oscillate between \(1/2\) and \(1\), even with payoffs independent across sites.</p>
-          <p class="prose">Bill Cooperman and I worked extensively on percolation games together, and we gave our joint work to AI agents. GPT-6.2 Sol developed the arguments for convergence and for the counterexample. GPT-6.3 Astra and GPT-6.2 Sol revised and checked the proofs. Claude and GPT agents formalized every numbered result in Lean, taking six published theorems as hypotheses.</p>
+          <p class="prose">Two players move a token on a lattice. At each turn one pays the other an amount that depends on the site and on their choices, and both know the random payoffs. Garnier and Ziliotto (2023) asked whether the average value converges when the token can revisit sites. For bounded stationary payoffs with a finite range of dependence, the paper proves that the average and discounted values converge almost surely to the same deterministic limit if one player can force visits throughout the lattice in expected time at most proportional to distance. This gives convergence in their planar Bernoulli game. Without that control over the token, the paper gives an example in every dimension \(d\ge2\) in which both values oscillate between \(1/2\) and \(1\), even with payoffs independent across sites.</p>
+          <p class="prose">Bill Cooperman and I worked extensively on percolation games together, and we gave our joint work to AI agents. GPT-6.2 Sol developed the arguments for convergence and for the counterexample. GPT-6.3 Astra and GPT-6.2 Sol revised and checked the proofs. The Lean formalization assumes six results from the literature, including two crossing estimates for critical oriented percolation.</p>
           <p class="links aim-row"><span><a href="https://github.com/nitromannitol/Nonconvex-HJ-Percolation-Games">Lean formalization</a></span><span><a href="https://github.com/nitromannitol/Nonconvex-HJ-Percolation-Games/blob/main/paper/percolation-games.pdf">Paper</a></span></p>
           <details class="citations" id="cite-percolation-games"><summary>Cite this work</summary>
             <div class="reference">
@@ -379,11 +380,11 @@
       <section class="subject" aria-labelledby="mixing">
         <div class="subject-head"><h2 id="mixing">Fluid mixing</h2><a class="return" href="#subjects">All subjects ↑</a></div>
         <article class="aim" id="planar-mixing">
-          <p class="verification">Main theorem checked in Lean</p>
+          <p class="verification">Main theorem formalized in Lean</p>
           <h3>A square-root lower bound for planar mixing</h3>
-          <p class="prose">A smooth area-preserving flow moves the points of the flat two-dimensional torus for one unit of time. Its cost is the total variation of the velocity in space, integrated over time. The text proves that a flow that mixes the two halves of the torus at scale \(\varepsilon\) has cost at least a constant times \(\sqrt{\log(1/\varepsilon)}\), for all small \(\varepsilon\). Mixed means that every disk of radius \(\varepsilon\) contains at least a quarter of each half.</p>
+          <p class="prose">A smooth area-preserving flow moves the points of the flat two-dimensional torus for one unit of time. Its cost is the total variation of the velocity in space, integrated over time. The text proves that a flow that mixes the two halves of the torus at scale \(\varepsilon\) has cost at least a constant times \(\sqrt{\log(1/\varepsilon)}\), for all small \(\varepsilon\). In every disk of radius \(\varepsilon\), each half must occupy at least a quarter of the disk’s area.</p>
           <p class="prose">Bressan conjectured a lower bound of order \(\log(1/\varepsilon)\), and <a href="https://arxiv.org/abs/2612.03858">Superexponential mixing with shears and rotations</a> gives a counterexample. The proof here builds on <a href="https://arxiv.org/abs/2612.11075">Leccese</a>, whose bound in the plane is smaller by a factor \((\log\log\log(1/\varepsilon))^{1/4}\) but holds for a larger class of flows and also in higher dimensions. Another theorem in the same repository, also checked in Lean, gives flows with cost of order \((\log(1/\varepsilon))^{2/3}\), up to logarithmic factors. The optimal rate is open.</p>
-          <p class="prose">GPT-6.3 Astra agents wrote the text, which is dated 13&nbsp;December. Claude agents wrote the Lean proof of the theorem. No person has verified the proofs in the text.</p>
+          <p class="prose">GPT-6.3 Astra agents wrote the text, which is dated 13&nbsp;December. Claude agents wrote the Lean proof of the theorem.</p>
           <p class="links aim-row"><span><a href="https://github.com/nitromannitol/Bressan-Mixing/blob/main/lean/SQUARE-ROOT.md">Lean formalization</a></span><span><a href="https://github.com/nitromannitol/Bressan-Mixing/blob/main/proofs/square-root-lower-bound.pdf">Text</a></span></p>
           <details class="citations" id="cite-planar-mixing"><summary>Cite this work</summary>
             <div class="reference">
@@ -407,9 +408,9 @@
       <section class="subject" aria-labelledby="abelian-networks">
         <div class="subject-head"><h2 id="abelian-networks">Abelian networks</h2><a class="return" href="#subjects">All subjects ↑</a></div>
         <article class="aim" id="sandpile-cluster">
-          <p class="verification">Both theorems checked in Lean</p>
+          <p class="verification">Both main theorems formalized in Lean</p>
           <h3>The sandpile on the supercritical percolation cluster</h3>
-          <p class="prose">Start with \(n\) grains of sand at one vertex of the infinite cluster of Bernoulli bond percolation on \(\mathbb Z^d\), with \(d\ge 2\) and \(p_c(d)&lt;p&lt;1\). As \(n\to\infty\), the rescaled sandpile fills a Euclidean ball with constant density. William Cooperman, Paul Dario and I stated this folklore conjecture as <a href="https://arxiv.org/pdf/2303.04736#page=65">Conjecture&nbsp;6.1 in our paper</a>.</p>
+          <p class="prose">Start with \(n\) grains of sand at one vertex of the infinite cluster of Bernoulli bond percolation on \(\mathbb Z^d\), with \(d\ge 2\) and \(p_c(d)&lt;p&lt;1\). When a site has at least as many grains as open bonds, it sends one grain along each open bond. After the sandpile stabilizes, divide distances by \(n^{1/d}\). As \(n\to\infty\), the occupied sites approach a Euclidean ball and the mass spreads uniformly over it. William Cooperman, Paul Dario and I stated this folklore conjecture as <a href="https://arxiv.org/pdf/2303.04736#page=65">Conjecture&nbsp;6.1 in our paper</a>.</p>
           <p class="prose">I gave GPT-6.3 Astra my notes and earlier partial results and asked it to prove the conjecture. It found a proof and also showed that on the full lattice \(\mathbb Z^d\) the limit shape has flat faces and cannot be a ball. GPT-6.3 Astra wrote the first draft, and Claude Opus&nbsp;5.5 helped revise the exposition.</p>
           <p class="links aim-row"><span><a href="https://github.com/nitromannitol/Sandpile-Percolation-Ball">Lean formalization</a></span><span><a href="https://github.com/nitromannitol/Sandpile-Percolation-Ball/blob/main/paper/main.pdf">Paper</a></span></p>
           <details class="citations" id="cite-sandpile-cluster"><summary>Cite this work</summary>
@@ -433,9 +434,9 @@
             </details>
         </article>
         <article class="aim" id="activated-random-walk">
-          <p class="verification in-progress">Verification in progress</p>
+          <p class="verification in-progress">Selected results formalized in Lean</p>
           <h3>Activated random walk and the stochastic sandpile</h3>
-          <p class="prose">I asked GPT-6.3 Astra to work through a list of open problems on activated random walk and the stochastic sandpile, including conjectures of Levine and Silvestri. The repository is open to contributions from other mathematicians and their AI agents. So far, GPT-6.3 Astra has written all the papers. Many of the main results now have Lean proofs, among them the density conjecture, the failure of hyperuniformity in dimensions four and higher, and the theorem on the point source for activated random walk. The other proofs have been checked only by AI agents.</p>
+          <p class="prose">I asked GPT-6.3 Astra to work through a list of open problems on activated random walk and the stochastic sandpile, including conjectures of Levine and Silvestri. The repository is open to contributions from other mathematicians and their AI agents. So far, GPT-6.3 Astra has written all the papers. The <a href="https://github.com/nitromannitol/ARW-Critical/blob/main/VERIFIED.md">list of Lean proofs</a> includes the density conjecture for activated random walk, lower bounds on particle-number fluctuations in dimensions four and higher, and the ball limit from a point source for both models.</p>
           <p class="links aim-row"><span><a href="https://github.com/nitromannitol/ARW-Critical">Repository</a></span><span><a href="https://github.com/nitromannitol/ARW-Critical/tree/main/lean">Lean formalizations</a></span><span><a href="https://github.com/nitromannitol/ARW-Critical/blob/main/PROBLEMS.md">Open problems</a></span><span><a href="https://github.com/nitromannitol/ARW-Critical#how-to-take-part">How to take part</a></span></p>
           <details class="citations" id="cite-activated-random-walk"><summary>Cite this collection</summary>
             <p class="cite-note">The reference below covers the collection. For a particular proof, use its title, date and direct link from the <a href="https://github.com/nitromannitol/ARW-Critical/blob/main/PAPERS.md">list of papers</a>. Keep the word “unverified.”</p>
@@ -460,7 +461,7 @@
       <section class="subject" aria-labelledby="growth">
         <div class="subject-head"><h2 id="growth">Random growth</h2><a class="return" href="#subjects">All subjects ↑</a></div>
         <article class="aim" id="lpp-general-weights">
-          <p class="verification">Main theorems checked in Lean</p>
+          <p class="verification">Main theorem and corollary formalized in Lean</p>
           <h3>The directed landscape for last-passage percolation with general weights</h3>
           <p class="prose">In planar last-passage percolation, each site of the lattice carries a random weight, and the passage time between two points is the largest total weight along an up-right path. The text proves that, for independent, identically distributed weights, the rescaled passage times converge to the directed landscape in every direction in which the shape function lies strictly below the essential supremum of the weights. It assumes a tail condition that holds for every nonconstant bounded law, including Bernoulli weights, and for Gaussian and exponential weights with independent bounded perturbations.</p>
           <p class="prose">The text comes from my project with Zongrui Yang and Lingfu Zhang on <a href="#kpz-universality">KPZ universality</a>. GPT-6.3 Astra agents wrote it on 17&nbsp;December, and Claude Opus&nbsp;5.5 rewrote its exposition on 18&nbsp;December. On 20 and 21&nbsp;December I directed GPT-6.1 Terra, GPT-6.3 Astra and Gemini Helium, coordinated by Claude Opus&nbsp;5.5, in formalizing it in Lean. AI agents compared the Lean statements with the text.</p>
@@ -485,7 +486,7 @@
             </details>
         </article>
         <article class="aim" id="first-passage-percolation">
-          <p class="verification">Main theorems checked in Lean</p>
+          <p class="verification">Main theorems formalized in Lean</p>
           <h3>Geodesics and the limit shape in planar first-passage percolation</h3>
           <p class="prose">Scott Armstrong and I directed Gemini&nbsp;4 Carbon, Gemini&nbsp;4 Neon and GPT-6.2 Astra. These models proved the five theorems of Ahlberg and Hoffman on geodesic rays in planar first-passage percolation under each of their two sets of assumptions.</p>
           <p class="prose">The agents also extended two results from recent OpenAI preprints. Under moment conditions, the limit shape has no corners or flat edges for independent, identically distributed weights whose law gives mass less than \(1/2\) to its smallest value. The agents ruled out bigeodesics under both the independent and the stationary hypotheses of Ahlberg and Hoffman.</p>
@@ -511,9 +512,9 @@
             </details>
         </article>
         <article class="aim" id="kpz-universality">
-          <p class="verification in-progress">Verification in progress</p>
+          <p class="verification in-progress">Lean formalization for the general-weights paper only</p>
           <h3>KPZ universality</h3>
-          <p class="prose">Zongrui Yang, Lingfu Zhang and I are using GPT-6.3 Astra to study convergence to the directed landscape. The manuscripts below describe the first stages of an ongoing project.</p>
+          <p class="prose">Zongrui Yang, Lingfu Zhang and I are using GPT-6.3 Astra to study convergence to the directed landscape. The three manuscripts below describe the first stages of an ongoing project. The <a href="#lpp-general-weights">later paper on general weights</a> has its own Lean formalization.</p>
           <p class="prose"><strong>Initial results.</strong> I asked whether Busemann increments in last-passage percolation have a Brownian limit outside the integrable cases. GPT-6.3 Astra proposed a proof for weights uniformly distributed on \([0,1]\). Zongrui had already used the same model to obtain a proposed proof of convergence to the directed landscape for the Burgers equation with Poisson forcing.</p>
           <p class="prose">Lingfu’s agents combined the two arguments for planar last-passage percolation, then treated planar first-passage percolation with exponential weights. Zongrui’s agents extended the latter argument to more general weights. Claude Opus&nbsp;5.5 rewrote the three manuscripts in LaTeX.</p>
           <p class="prose"><strong>Ongoing work.</strong> We are looking for a simpler argument that applies to a wider class of models. The <a href="https://github.com/nitromannitol/KPZ-universality-history/tree/main/unified">newer drafts</a> explore a common proof for several growth models, including directed polymers.</p>
@@ -570,7 +571,7 @@
       </section>
       <section class="aim" id="how-to-cite">
         <h2>How to cite these results</h2>
-        <p class="prose"><strong>In the text,</strong> identify the result and say what has been checked. For example, “An AI-generated manuscript proposes a proof of strong KPZ universality for last-passage percolation. The proof remains unverified.”</p>
+        <p class="prose"><strong>In the text,</strong> identify the result and say what has been checked. For example, “An AI-generated manuscript proposes a proof of strong KPZ universality for last-passage percolation. The Lean proof covers a separate paper on general weights.”</p>
         <p class="prose"><strong>In the bibliography,</strong> use the citation for the specific text you read. Keep the AI attribution, verification status, version date and link. The people who ran the models may be named in a note.</p>
         <ul class="cites">
           <li>AI-generated text, unverified. <span class="t">Strong KPZ universality for last-passage percolation.</span> Produced with AI agents run by A.&nbsp;Bou-Rabee, Z.&nbsp;Yang and L.&nbsp;Zhang. Version of 16&nbsp;December 2026. <a href="https://github.com/nitromannitol/KPZ-universality">https://github.com/nitromannitol/KPZ-universality</a></li>
